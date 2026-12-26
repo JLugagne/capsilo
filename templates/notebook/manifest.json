@@ -1,0 +1,9 @@
+{
+  "label": "Notebook",
+  "description": "Reactive notebook: markdown, a safe expression language and Plot charts, shared live with editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Growth model",
+  "db_enabled": true,
+  "order": 17,
+  "entry_file": "index.html"
+}

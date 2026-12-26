@@ -1,0 +1,36 @@
+.oa-page { display: grid; gap: var(--oa-space-4); align-content: start; }
+.oa-page > * { min-width: 0; }
+h2 { font-size: var(--oa-text-lg); margin: 0; }
+
+.drop { display: grid; gap: var(--oa-space-1); justify-items: center; text-align: center; padding: var(--oa-space-6) var(--oa-space-4); border: 2px dashed var(--oa-border-strong); border-radius: var(--oa-radius-lg); background: var(--oa-surface-2); cursor: pointer; }
+.drop:hover, .drop.over { border-color: var(--oa-accent); background: var(--oa-accent-soft); }
+.source:has(#file:focus-visible) .drop { outline: 2px solid var(--oa-accent); outline-offset: 2px; }
+
+.data th.num, .data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data td { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.data th { white-space: nowrap; }
+.sortbtn { all: unset; box-sizing: border-box; cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; padding: 2px 0; }
+.sortbtn:focus-visible { outline: 2px solid var(--oa-accent); outline-offset: 2px; border-radius: 4px; }
+.data th[aria-sort='ascending'] .sortbtn::after { content: ' \2191'; }
+.data th[aria-sort='descending'] .sortbtn::after { content: ' \2193'; }
+.data .oa-table-wrap, .oa-table-wrap { max-height: 420px; overflow: auto; }
+
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--oa-space-3); }
+.chartcard .oa-card__head { flex-wrap: wrap; gap: var(--oa-space-3); }
+.stage { position: relative; overflow: hidden; touch-action: pan-y; }
+.stage.zoomed { touch-action: none; cursor: grab; }
+.stage svg { display: block; width: 100%; }
+.stage .axis { stroke: var(--oa-border); stroke-width: 1; }
+.stage .zero { stroke: var(--oa-border-strong); stroke-width: 1.5; }
+.stage .lbl { fill: var(--oa-muted); font-size: 12px; font-family: var(--oa-font); font-variant-numeric: tabular-nums; }
+.stage .lbl.title { fill: var(--oa-fg-2); font-weight: 500; }
+.chartcard:fullscreen, .chartcard.expanded { display: flex; flex-direction: column; background: var(--oa-bg); border-radius: 0; padding: var(--oa-space-4); }
+.chartcard.expanded { position: fixed; inset: 0; z-index: 50; }
+.chartcard:fullscreen .stage, .chartcard.expanded .stage { flex: 1; min-height: 0; }
+
+@media (max-width: 700px) {
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oa-toolbar > button, .source button, #more { min-height: 40px; }
+  .oa-toolbar > button { min-width: 40px; }
+  .sortbtn { min-height: 32px; display: inline-flex; align-items: center; }
+}

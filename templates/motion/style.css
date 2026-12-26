@@ -1,0 +1,14 @@
+.stage { overflow: hidden; background: var(--oa-surface-2); }
+.stage canvas { display: block; width: 100%; height: auto; }
+.player { display: grid; gap: var(--oa-space-3); }
+.player-row { display: flex; align-items: center; gap: var(--oa-space-3); flex-wrap: wrap; }
+.player-row input[type='range'] { flex: 1; min-width: 140px; }
+#time { min-width: 150px; text-align: right; }
+#play { min-width: 84px; }
+.oa-tabs > [aria-pressed='true'] { background: var(--oa-surface); color: var(--oa-fg); box-shadow: var(--oa-shadow-sm); }
+@media (max-width: 640px) {
+  .player-row button { min-height: 40px; }
+  .player-row .oa-tabs { width: 100%; }
+  .player-row .oa-tabs > button { flex: 1; min-height: 40px; }
+  #time { min-width: 0; margin-left: auto; }
+}

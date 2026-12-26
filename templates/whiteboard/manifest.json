@@ -1,0 +1,9 @@
+{
+  "label": "Whiteboard (Excalidraw)",
+  "description": "Real Excalidraw editor with live co-editing, presence cursors & light/dark themes; uses the platform's artefact comments",
+  "badge": "Excalidraw + Yjs",
+  "placeholder": "e.g. Microservices Architecture / Discovery Workshop",
+  "db_enabled": false,
+  "order": 1,
+  "entry_file": "index.html"
+}

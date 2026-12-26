@@ -1,0 +1,30 @@
+/* Studio console (artefact console output and CSP violations, text only) */
+.console-panel { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
+.console-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.console-title { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
+.console-filters { align-self: flex-start; }
+.console-hint { font-size: 12px; color: var(--text-muted); margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.console-hint-csp { display: inline-flex; align-items: center; gap: 4px; color: var(--rose); }
+.console-empty { font-size: 12.5px; color: var(--text-muted); margin: 0; }
+.console-list {
+  list-style: none; margin: 0; padding: 0; overflow: auto; min-height: 0; flex: 1;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+  font-size: 11.5px;
+}
+.console-entry {
+  display: flex; flex-direction: column; gap: 2px; padding: 5px 8px; border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.console-entry:last-child { border-bottom: 0; }
+.console-meta { display: flex; gap: 8px; color: var(--text-muted); font-size: 10.5px; }
+.console-level { text-transform: uppercase; letter-spacing: 0.04em; }
+.console-text {
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text);
+  max-height: 12em; overflow: auto;
+}
+.console-warn { background: var(--amber-soft); }
+.console-warn .console-level { color: var(--amber); }
+.console-error, .console-csp { background: var(--rose-soft); }
+.console-error .console-level, .console-csp .console-level { color: var(--rose); }
+.console-debug .console-text { color: var(--text-muted); }
+.console-dropped .console-text, .console-system .console-text { color: var(--text-muted); font-style: italic; }

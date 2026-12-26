@@ -1,0 +1,42 @@
+/* Chrome around the Excalidraw canvas. The editor owns everything inside #board;
+   this file only places the platform status pill and the error screen (both styled
+   with the oa-ui kit tokens), and hides the parts of Excalidraw's own UI that the
+   platform replaces. */
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden;
+  background: var(--oa-bg); color: var(--oa-fg); line-height: normal;
+}
+#board { position: fixed; inset: 0; width: 100%; height: 100%; }
+#board .excalidraw { width: 100%; height: 100%; }
+
+/* Excalidraw styles its own controls: keep the kit's bare-element defaults
+   (buttons, inputs, headings…) out of the editor and out of the dialogs it
+   portals to <body>. The page itself only owns the HUD and the error screen. */
+@layer oa-base {
+  #board *,
+  body > :not(#board, #oa-wb-hud, #oa-wb-error),
+  body > :not(#board, #oa-wb-hud, #oa-wb-error) * { all: revert-layer; }
+}
+
+/* The platform owns Open / Save / Export / Help, and Excalidraw's own menu
+   also links to third-party sites that the artefact CSP forbids. The version
+   is pinned, so this selector is stable. */
+#board [data-testid="main-menu-trigger"] { display: none !important; }
+
+.oa-wb-hud {
+  position: fixed; top: 14px; left: 60px; z-index: 40; pointer-events: none;
+}
+.oa-wb-pill { height: 30px; backdrop-filter: blur(12px); box-shadow: var(--oa-shadow-md); }
+.oa-wb-pill.is-offline {
+  background: var(--oa-danger-soft); border-color: var(--oa-danger-soft); color: var(--oa-danger);
+}
+
+.oa-wb-error {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  padding: var(--oa-space-6); background: var(--oa-bg); text-align: center;
+  font-size: var(--oa-text-sm); line-height: 1.6; color: var(--oa-muted);
+}
+
+@media (max-width: 640px) {
+  .oa-wb-hud { top: 10px; left: 56px; }
+}

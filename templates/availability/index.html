@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Scheduling</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="summary">Loading…</p>
+      </div>
+      <div class="oa-row">
+        <span class="oa-pill oa-read-only">Read only</span>
+        <div class="oa-tabs oa-write-only" role="tablist" aria-label="View">
+          <button id="tab-mine" type="button" role="tab" aria-selected="true">My availability</button>
+          <button id="tab-group" type="button" role="tab" aria-selected="false">Group</button>
+        </div>
+        <button id="settings" type="button" class="oa-edit-only">Settings</button>
+      </div>
+    </header>
+    <section class="oa-card oa-stack">
+      <div id="top" class="oa-stack oa-stack--sm"></div>
+      <div id="legend" class="legend"></div>
+      <div class="grid-wrap"><div id="grid" class="grid" role="grid" aria-label="Availability grid"></div></div>
+      <div id="below" class="oa-stack oa-stack--sm"></div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

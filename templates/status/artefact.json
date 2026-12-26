@@ -1,0 +1,1 @@
+{ "docdb": { "rules": { "default": "owner_write", "collections": { "components": "editor_only", "incidents": "editor_only", "changelog": "editor_only" } } } }

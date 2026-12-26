@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">CSV explorer</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="status">Load a CSV file or paste data to start.</p>
+      </div>
+    </header>
+
+    <section class="oa-card oa-stack oa-stack--sm source" aria-label="Data source">
+      <label id="drop" class="drop" for="file">
+        <strong>Drop a CSV file here</strong>
+        <span class="oa-muted">or click to choose one (.csv, .tsv, .txt). Your data stays in this browser.</span>
+      </label>
+      <input id="file" class="oa-sr-only" type="file" accept=".csv,.tsv,.txt,text/csv" />
+      <div class="oa-row">
+        <button id="choose" type="button" class="oa-btn--primary">Choose file</button>
+        <button id="sample" type="button">Load sample data</button>
+        <button id="paste-toggle" type="button" class="oa-btn--ghost" aria-expanded="false" aria-controls="paste-box">Paste text</button>
+      </div>
+      <div id="paste-box" class="oa-stack oa-stack--sm" hidden>
+        <div class="oa-field"><label for="paste">CSV or tab-separated text</label>
+          <textarea id="paste" rows="5" spellcheck="false" placeholder="col1,col2&#10;a,1&#10;b,2"></textarea></div>
+        <div class="oa-row"><button id="paste-go" type="button">Use pasted data</button></div>
+      </div>
+      <div id="error" class="oa-callout oa-callout--danger" role="alert" hidden></div>
+    </section>
+
+    <section class="oa-card oa-stack oa-stack--sm" aria-labelledby="preview-h">
+      <div class="oa-card__head"><h2 id="preview-h">Preview</h2><span id="shown" class="oa-muted oa-small"></span></div>
+      <div id="table"></div>
+      <div class="oa-row"><button id="more" type="button" hidden>Show 200 more rows</button></div>
+    </section>
+
+    <section id="chartcard" class="oa-card oa-stack oa-stack--sm chartcard" aria-labelledby="chart-h">
+      <div class="oa-card__head">
+        <h2 id="chart-h">Chart</h2>
+        <div class="oa-toolbar" role="toolbar" aria-label="Chart view">
+          <button id="zin" type="button" aria-label="Zoom in">+</button>
+          <button id="zout" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="zreset" type="button">Reset view</button>
+          <span class="oa-sep"></span>
+          <button id="zfull" type="button" aria-pressed="false">Fullscreen</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="oa-field"><label for="cx">X axis</label><select id="cx"></select></div>
+        <div class="oa-field"><label for="cy">Y axis</label><select id="cy"></select></div>
+        <div class="oa-field"><label for="cagg">Aggregate</label>
+          <select id="cagg"><option value="sum">Sum</option><option value="avg">Average</option><option value="count">Count</option><option value="min">Minimum</option><option value="max">Maximum</option></select></div>
+        <div class="oa-field"><label for="ctype">Type</label><select id="ctype"><option value="bar">Bar</option><option value="line">Line</option></select></div>
+      </div>
+      <div id="stage" class="stage"><svg id="chart" role="img" aria-label="Chart of the selected columns"></svg></div>
+      <p id="chart-note" class="oa-hint" hidden></p>
+    </section>
+
+    <section id="sql-card" class="oa-card oa-stack oa-stack--sm" hidden aria-labelledby="sql-h">
+      <div class="oa-card__head"><h2 id="sql-h">SQL</h2></div>
+      <div id="sql-ui" class="oa-stack oa-stack--sm">
+        <div class="oa-field"><label for="sql">Query the table "data"</label>
+          <textarea id="sql" rows="3" spellcheck="false">SELECT * FROM data LIMIT 20</textarea></div>
+        <div class="oa-row">
+          <button id="run" type="button" class="oa-btn--primary" disabled>Run query</button>
+          <button id="chart-sql" type="button" disabled>Chart the result</button>
+          <span id="sql-msg" class="oa-muted oa-small" role="status"></span>
+        </div>
+        <p class="oa-hint">Charting uses the first column as X and the second as Y.</p>
+        <div id="sql-table"></div>
+      </div>
+    </section>
+    <p id="duck" class="oa-hint">Checking SQL support…</p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

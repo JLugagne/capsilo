@@ -1,0 +1,192 @@
+# Production Docker Compose example for Capsilo.
+#
+# Services:
+#   - postgres: PostgreSQL 18 (internal db_net only; never published on the host)
+#   - migrate:  one-shot schema migrations + least-privilege frontend role provisioning
+#   - backend:  serve-backend (API, SSO/OIDC/SAML, OAuth 2.1, DocDB admin, /mcp, internal :9090/metrics)
+#   - frontend: serve-frontend (least-privilege PG role, SPA, artefact & CDN hosts, /_r/*, internal :9090/metrics)
+#   - caddy:    TLS edge proxy with DNS-01 wildcard certs, cookie stripping on artefact/CDN hosts,
+#               and access logging disabled on /t/ and /api/v1/uploads/
+#
+# Usage:
+#   1. Copy this file to docker-compose.prod.yml and deploy/caddy/Caddyfile.example to deploy/caddy/Caddyfile.
+#   2. Create a .env file (mode 600) with every variable referenced below (see docs/production-docker-compose.md).
+#   3. Build or supply a Caddy image containing your DNS-01 provider plugin (e.g. caddy-cloudflare).
+#   4. Start with: docker compose -f docker-compose.prod.yml up -d
+#
+# Never expose port 5432, 8080, 8081, or 9090 directly to the internet.
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-capsilo}
+      POSTGRES_USER: ${POSTGRES_USER:-capsilo_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - db_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-capsilo_admin} -d ${POSTGRES_DB:-capsilo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # One-shot migration & role provisioning job.
+  # Intentionally has NO master key and NO OIDC client secret.
+  migrate:
+    image: ghcr.io/jlugagne/capsilo:${CAPSILO_IMAGE_TAG:-1.0.0}
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CAPSILO_POSTGRES__DSN: postgres://${POSTGRES_USER:-capsilo_admin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-capsilo}?sslmode=disable
+      CAPSILO_POSTGRES__FRONTEND_PASSWORD: ${CAPSILO_FRONTEND_PG_PASSWORD:?Set CAPSILO_FRONTEND_PG_PASSWORD in .env}
+    command:
+      - migrate
+      - --frontend-role=capsilo_renderer
+    networks:
+      - db_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+  # Control plane + MCP pod (always co-located; owns admin PG, SSO/OAuth & /mcp).
+  backend:
+    image: ghcr.io/jlugagne/capsilo:${CAPSILO_IMAGE_TAG:-1.0.0}
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["serve-backend"]
+    environment:
+      CAPSILO_SERVER__ADDR: ":8081"
+      CAPSILO_SERVER__METRICS_ADDR: ":9090"
+      CAPSILO_SERVER__APP_HOST: ${APP_HOST:?Set APP_HOST in .env}
+      CAPSILO_SERVER__APP_SCHEME: "https"
+      # MUST be a different registrable domain than APP_HOST.
+      CAPSILO_SERVER__ARTEFACT_HOST: ${ARTEFACT_HOST:?Set ARTEFACT_HOST in .env}
+      CAPSILO_SERVER__ARTEFACT_SCHEME: "https"
+      CAPSILO_SERVER__COOKIE_SECURE: "true"
+      # Number of reverse proxies appending to X-Forwarded-For (1 for Caddy directly).
+      CAPSILO_SERVER__TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      CAPSILO_POSTGRES__DSN: postgres://${POSTGRES_USER:-capsilo_admin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-capsilo}?sslmode=disable
+      CAPSILO_DOCDB__ADMIN_DSN: postgres://${POSTGRES_USER:-capsilo_admin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-capsilo}?sslmode=disable
+      CAPSILO_DOCDB__DEFAULT_MAX_SIZE_BYTES: ${CAPSILO_DOCDB_DEFAULT_MAX_SIZE_BYTES:-10485760}
+      CAPSILO_DOCDB__HARD_MAX_SIZE_BYTES: ${CAPSILO_DOCDB_HARD_MAX_SIZE_BYTES:-104857600}
+      CAPSILO_ARTEFACTS__MAX_FILE_SIZE_BYTES: ${CAPSILO_ARTEFACTS_MAX_FILE_SIZE_BYTES:-5242880}
+      CAPSILO_ARTEFACTS__MAX_VERSION_SIZE_BYTES: ${CAPSILO_ARTEFACTS_MAX_VERSION_SIZE_BYTES:-20971520}
+      CAPSILO_ARTEFACTS__VISITOR_FILE_MAX_BYTES: ${CAPSILO_ARTEFACTS_VISITOR_FILE_MAX_BYTES:-10485760}
+      CAPSILO_ARTEFACTS__USER_QUOTA_BYTES: ${CAPSILO_ARTEFACTS_USER_QUOTA_BYTES:-0}
+      CAPSILO_ARTEFACTS__TRASH_RETENTION: ${CAPSILO_ARTEFACTS_TRASH_RETENTION:-720h}
+      # Generate with: openssl rand -hex 32 (back up separately from PostgreSQL!)
+      CAPSILO_SECURITY__MASTER_KEY: ${CAPSILO_SECURITY__MASTER_KEY:?Set CAPSILO_SECURITY__MASTER_KEY in .env}
+      # MUST stay false in production (server refuses example master key when false).
+      CAPSILO_AUTH__DEV_LOGIN_ENABLED: "false"
+      CAPSILO_AUTH__ADMIN_GROUPS: ${CAPSILO_AUTH_ADMIN_GROUPS:-}
+      CAPSILO_AUTH__OIDC__ENABLED: ${CAPSILO_AUTH_OIDC_ENABLED:-true}
+      CAPSILO_AUTH__OIDC__ISSUER_URL: ${CAPSILO_AUTH_OIDC_ISSUER_URL:?Set CAPSILO_AUTH_OIDC_ISSUER_URL in .env}
+      CAPSILO_AUTH__OIDC__CLIENT_ID: ${CAPSILO_AUTH_OIDC_CLIENT_ID:?Set CAPSILO_AUTH_OIDC_CLIENT_ID in .env}
+      CAPSILO_AUTH__OIDC__CLIENT_SECRET: ${CAPSILO_AUTH_OIDC_CLIENT_SECRET:?Set CAPSILO_AUTH_OIDC_CLIENT_SECRET in .env}
+      CAPSILO_AUTH__OIDC__REDIRECT_URL: https://${APP_HOST}/auth/oidc/callback
+      CAPSILO_AUTH__OIDC__GROUPS_CLAIM: ${CAPSILO_AUTH_OIDC_GROUPS_CLAIM:-groups}
+      CAPSILO_AUTH__OIDC__SCOPES: ${CAPSILO_AUTH_OIDC_SCOPES:-openid,profile,email,groups}
+      CAPSILO_NOTIFICATIONS__WEBHOOK_HOSTS: ${CAPSILO_NOTIFICATIONS_WEBHOOK_HOSTS:-}
+    networks:
+      - edge_net
+      - db_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/readyz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+  # Isolated renderer + SPA pod (least-privilege PostgreSQL role; NO admin DSN, NO OIDC secret, NO /mcp).
+  frontend:
+    image: ghcr.io/jlugagne/capsilo:${CAPSILO_IMAGE_TAG:-1.0.0}
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["serve-frontend"]
+    environment:
+      CAPSILO_SERVER__ADDR: ":8080"
+      CAPSILO_SERVER__METRICS_ADDR: ":9090"
+      CAPSILO_SERVER__APP_HOST: ${APP_HOST:?Set APP_HOST in .env}
+      CAPSILO_SERVER__APP_SCHEME: "https"
+      CAPSILO_SERVER__ARTEFACT_HOST: ${ARTEFACT_HOST:?Set ARTEFACT_HOST in .env}
+      CAPSILO_SERVER__ARTEFACT_SCHEME: "https"
+      CAPSILO_SERVER__COOKIE_SECURE: "true"
+      CAPSILO_SERVER__TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      CAPSILO_POSTGRES__FRONTEND_DSN: postgres://capsilo_renderer:${CAPSILO_FRONTEND_PG_PASSWORD:?Set CAPSILO_FRONTEND_PG_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-capsilo}?sslmode=disable
+      CAPSILO_SECURITY__MASTER_KEY: ${CAPSILO_SECURITY__MASTER_KEY:?Set CAPSILO_SECURITY__MASTER_KEY in .env}
+      CAPSILO_AUTH__DEV_LOGIN_ENABLED: "false"
+      CAPSILO_ARTEFACTS__VISITOR_FILE_MAX_BYTES: ${CAPSILO_ARTEFACTS_VISITOR_FILE_MAX_BYTES:-10485760}
+      # Set empty ("") to disable DuckDB-WASM and Pyodide.
+      CAPSILO_RUNTIME__EXTRA_LIBS_DIR: ${CAPSILO_RUNTIME_EXTRA_LIBS_DIR:-/usr/share/capsilo/libs}
+    networks:
+      - edge_net
+      - db_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/readyz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+
+  # Reverse proxy with automatic DNS-01 wildcard TLS for *.${ARTEFACT_HOST}.
+  # The stock caddy image does NOT include DNS provider modules; build one with xcaddy
+  # or use a trusted community build for your DNS provider (see docs/production-docker-compose.md).
+  caddy:
+    image: ${CADDY_IMAGE:-ghcr.io/caddybuilds/caddy-cloudflare:latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+      APP_HOST: ${APP_HOST:?Set APP_HOST in .env}
+      ARTEFACT_HOST: ${ARTEFACT_HOST:?Set ARTEFACT_HOST in .env}
+      # Replace with the env var(s) required by your chosen DNS-01 plugin.
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge_net
+
+networks:
+  # Reverse proxy <-> backend/frontend only (never connected to PostgreSQL).
+  edge_net:
+  # Internal-only database network (no outbound internet access).
+  db_net:
+    internal: true
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

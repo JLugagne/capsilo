@@ -1,0 +1,33 @@
+title = "Capsilo gitleaks allowlist"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Documented dev-only example master key (refused in production by validateMasterKey)"
+regexes = [
+  '''0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef''',
+]
+paths = [
+  '''configs/config\.example\.yaml$''',
+  '''docker-compose\.yml$''',
+]
+
+[[allowlists]]
+description = "Public password generator alphabet and synthetic E2E test password literals"
+paths = [
+  '''web/src/utils/password\.ts$''',
+  '''tests/e2e-api/public_password_e2e_test\.go$''',
+]
+
+[[allowlists]]
+description = "Vendored upstream Excalidraw public client-side Firebase room config"
+paths = [
+  '''internal/pkg/cdnlibs/libs/excalidraw@[^/]+/chunks/.*\.mjs$''',
+]
+
+[[allowlists]]
+description = "Local gitignored throwaway E2E TLS certificates"
+paths = [
+  '''deploy/nginx/e2e-certs/.*''',
+]

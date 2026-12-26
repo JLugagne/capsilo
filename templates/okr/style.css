@@ -1,0 +1,34 @@
+.okr-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--oa-space-2) var(--oa-space-5); align-items: center; }
+.okr-summary .oa-stat__value { font-size: 40px; }
+.okr-summary__bar { display: grid; gap: var(--oa-space-2); min-width: 0; }
+.okr-counts { display: flex; flex-wrap: wrap; gap: var(--oa-space-2); }
+.okr-compose { display: flex; align-items: flex-end; gap: var(--oa-space-3); }
+.okr-compose .oa-field { flex: 1; min-width: 0; }
+.okr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: var(--oa-space-4); align-items: start; }
+.okr-obj { display: grid; gap: var(--oa-space-3); min-width: 0; }
+.okr-obj__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--oa-space-3); }
+.okr-obj__head h2 { font-size: var(--oa-text-lg); overflow-wrap: anywhere; }
+.okr-owner { display: flex; align-items: center; gap: var(--oa-space-2); font-size: var(--oa-text-sm); color: var(--oa-muted); }
+.okr-total { display: flex; align-items: center; gap: var(--oa-space-3); }
+.okr-total .oa-progress { flex: 1; }
+.okr-total strong { font-size: var(--oa-text-lg); min-width: 3.2ch; text-align: right; }
+.okr-krs { display: grid; gap: var(--oa-space-3); padding-top: var(--oa-space-3); border-top: 1px solid var(--oa-border); }
+.kr { display: grid; gap: 6px; }
+.kr__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--oa-space-3); }
+.kr__title { font-weight: 550; overflow-wrap: anywhere; }
+.kr__range { color: var(--oa-muted); font-size: var(--oa-text-xs); white-space: nowrap; }
+.kr__line { display: flex; align-items: center; gap: var(--oa-space-3); }
+.kr__line .oa-progress { flex: 1; }
+.kr__line input[type='number'] { width: 96px; flex: none; }
+.kr .pct { min-width: 3.5ch; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.okr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-2); }
+.okr-newkr { display: grid; grid-template-columns: minmax(0, 1fr) 90px 90px; gap: var(--oa-space-3); align-items: end; padding: var(--oa-space-3); border-radius: var(--oa-radius); background: var(--oa-surface-2); }
+.okr-newkr .okr-newkr__actions { grid-column: 1 / -1; display: flex; gap: var(--oa-space-2); justify-content: flex-end; }
+@media (max-width: 640px) {
+  .okr-summary { grid-template-columns: minmax(0, 1fr); }
+  .okr-compose { flex-direction: column; align-items: stretch; }
+  .okr-newkr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .okr-newkr .oa-field:first-child { grid-column: 1 / -1; }
+  .okr-obj button, .okr-obj select, .okr-compose button, .kr input, .okr-newkr input { min-height: 44px; }
+  .kr__line input[type='number'] { width: 84px; }
+}

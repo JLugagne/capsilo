@@ -1,0 +1,6 @@
+{
+  "name": "oa-ui",
+  "version": "1.0.1",
+  "private": true,
+  "description": "First-party helpers for Capsilo templates (theme hook, confirm dialog, toasts, role gating). Pairs with /_runtime/libs/oa-ui@1/oa-ui.css."
+}

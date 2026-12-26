@@ -1,0 +1,141 @@
+# Caddyfile example for Capsilo (production Docker Compose).
+#
+# Required environment variables:
+#   ACME_EMAIL           — Email for Let's Encrypt / ZeroSSL expiry notices
+#   APP_HOST             — Control plane & SPA host (e.g. app.example.com)
+#   ARTEFACT_HOST        — Separate registrable domain for artefacts (e.g. u.example-usercontent.net)
+#   CLOUDFLARE_API_TOKEN — DNS-01 token for wildcard TLS (swap the dns plugin to match your provider)
+#
+# Security invariants preserved by this configuration:
+#   - App host serves /api, /auth, /oauth, /.well-known, /mcp from backend:8081 and
+#     /_r/* + SPA from frontend:8080.
+#   - Artefact hosts (*.{$ARTEFACT_HOST}) and CDN host (cdn.{$ARTEFACT_HOST}) route
+#     ONLY to frontend:8080, strip incoming Cookie and outgoing Set-Cookie headers,
+#     and never reach backend:8081 or /mcp.
+#   - Access logging is disabled (log_skip) on /t/ (render capability tokens) and
+#     /api/v1/uploads/ (single-use presigned upload tokens).
+#   - Prometheus /metrics (:9090) is NOT routed or exposed here (internal network only).
+
+{
+	email {$ACME_EMAIL}
+}
+
+# Shared static runtime library host: GET/HEAD /libs/* only, never cookies, never artefact content.
+# Exact hostname takes precedence over the *.{$ARTEFACT_HOST} wildcard block below.
+cdn.{$ARTEFACT_HOST} {
+	tls {
+		dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	}
+
+	encode zstd gzip
+
+	log {
+		output stdout
+		format json
+	}
+
+	@libs {
+		path /libs/*
+		method GET HEAD
+	}
+	handle @libs {
+		reverse_proxy frontend:8080 {
+			header_up -Cookie
+			header_down -Set-Cookie
+		}
+	}
+
+	@libs_bad_method {
+		path /libs/*
+	}
+	handle @libs_bad_method {
+		respond 405
+	}
+
+	handle {
+		respond 404
+	}
+}
+
+# Per-artefact isolated origins (<uuid>.{$ARTEFACT_HOST}) and bare domain.
+# Every request goes strictly to frontend:8080 with cookies stripped in both directions.
+*.{$ARTEFACT_HOST}, {$ARTEFACT_HOST} {
+	tls {
+		dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+
+	# Presigned upload URL mistakenly sent to an artefact host must not be logged or reach backend.
+	handle /api/v1/uploads/* {
+		log_skip
+		respond 404
+	}
+
+	# Render capability tokens live in /t/<token>/; never write them to access logs.
+	handle /t/* {
+		log_skip
+		reverse_proxy frontend:8080 {
+			header_up -Cookie
+			header_down -Set-Cookie
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:8080 {
+			header_up -Cookie
+			header_down -Set-Cookie
+		}
+	}
+}
+
+# App origin: dashboard SPA, viewer, studio, Host-Shell /_r/* APIs, backend API, SSO, OAuth, and MCP.
+{$APP_HOST} {
+	# Covers version publishes and visitor uploads (visitor_file_max_bytes is at most 25 MiB).
+	request_body {
+		max_size 30MB
+	}
+
+	log {
+		output stdout
+		format json
+	}
+
+	# Presigned uploads carry a single-use bearer token in the URL path; never log it.
+	handle /api/v1/uploads/* {
+		log_skip
+		reverse_proxy backend:8081 {
+			flush_interval -1
+		}
+	}
+
+	# Mistyped capability URLs (/t/<token>/) sent to the app host must not be logged.
+	handle /t/* {
+		log_skip
+		respond 404
+	}
+
+	# Control plane, SSO/OIDC/SAML, OAuth 2.1 discovery, and MCP server (/mcp).
+	# flush_interval -1 keeps SSE (/api/v1/changes) and Streamable HTTP MCP responsive.
+	@backend path /api /api/* /auth /auth/* /oauth /oauth/* /.well-known/* /mcp /mcp/*
+	handle @backend {
+		reverse_proxy backend:8081 {
+			flush_interval -1
+		}
+	}
+
+	# Host-Shell render APIs: _auth/exchange, _auth/me, _ws (WebSocket), _db/*, _files/*.
+	handle /_r/* {
+		reverse_proxy frontend:8080 {
+			flush_interval -1
+		}
+	}
+
+	# React SPA dashboard (/), viewer (/a/<uuid>), studio editor (/edit/a/<uuid>).
+	handle {
+		reverse_proxy frontend:8080
+	}
+}

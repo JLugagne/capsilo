@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/_runtime/libs/motion.js"></script>
+</head>
+<body>
+  <main class="oa-page oa-page--narrow">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Motion</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle">A 6 second animated explainer drawn on a canvas. Scrub it, step through the scenes or export it.</p>
+      </div>
+    </header>
+
+    <div class="stage oa-card oa-card--flush">
+      <canvas id="video" aria-label="Animated explainer"></canvas>
+    </div>
+
+    <div class="player oa-card oa-card--tight" role="group" aria-label="Player controls">
+      <div class="player-row">
+        <button type="button" id="play" class="oa-btn--primary" aria-label="Pause" aria-pressed="true">Pause</button>
+        <input type="range" id="scrub" min="0" max="179" value="0" aria-label="Position" />
+        <span id="time" class="oa-num oa-muted oa-small">00:00.00 / 00:06.00</span>
+      </div>
+      <div class="player-row">
+        <div class="oa-tabs" role="group" aria-label="Scenes">
+          <button type="button" data-scene="0" aria-pressed="false">Intro</button>
+          <button type="button" data-scene="75" aria-pressed="false">Highlights</button>
+        </div>
+        <span class="oa-spacer"></span>
+        <button type="button" id="png">Save PNG</button>
+        <button type="button" id="webm" class="oa-btn--accent">Export WebM</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/scene.js"></script>
+</body>
+</html>

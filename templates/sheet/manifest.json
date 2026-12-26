@@ -1,0 +1,9 @@
+{
+  "label": "Spreadsheet",
+  "description": "Shared grid with formulas (SUM, AVERAGE, IF, ranges...), live for every contributor",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Budget 2027",
+  "db_enabled": true,
+  "order": 14,
+  "entry_file": "index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Incident postmortem",
+  "description": "Blameless postmortem: summary, severity, dated timeline and tracked action items, written by editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. 2026-12 checkout outage",
+  "db_enabled": true,
+  "order": 19,
+  "entry_file": "index.html"
+}

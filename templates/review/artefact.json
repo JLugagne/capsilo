@@ -1,0 +1,1 @@
+{ "docdb": { "rules": { "default": "owner_write", "collections": { "reviews": "editor_only", "findings": "owner_write", "comments": "owner_write", "decisions": "owner_write", "votes": "owner_write" } } } }

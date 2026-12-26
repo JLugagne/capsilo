@@ -1,0 +1,9 @@
+{
+  "label": "CSV data explorer",
+  "description": "Load a CSV, preview it, chart it and query it with SQL (DuckDB-WASM when the instance ships it)",
+  "badge": "DuckDB + charts",
+  "placeholder": "e.g. Q4 sales analysis",
+  "db_enabled": false,
+  "order": 13,
+  "entry_file": "index.html"
+}

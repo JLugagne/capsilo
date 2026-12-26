@@ -1,0 +1,45 @@
+.api-layout { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--oa-space-6); align-items: start; }
+.api-nav { position: sticky; top: var(--oa-space-4); max-height: calc(100vh - 2 * var(--oa-space-4)); overflow-y: auto; display: grid; gap: var(--oa-space-4); }
+.api-nav h2 { margin: 0 0 4px; font-size: var(--oa-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted); }
+.api-nav button { display: flex; align-items: center; gap: 8px; width: 100%; height: auto; min-height: 30px; padding: 4px 8px; border: 0; background: transparent; box-shadow: none; justify-content: flex-start; text-align: left; font-weight: 500; font-size: var(--oa-text-sm); }
+.api-nav button:hover { background: var(--oa-surface-hover); }
+.api-nav .api-nav__path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--oa-font-mono); font-size: var(--oa-text-xs); color: var(--oa-fg-2); }
+.api-method { flex: none; min-width: 3.9em; justify-content: center; font-family: var(--oa-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.api-info h2 { margin: 0; font-size: var(--oa-text-2xl); letter-spacing: -0.02em; }
+.api-tag > h2 { margin: var(--oa-space-2) 0 2px; font-size: var(--oa-text-lg); text-transform: capitalize; }
+.op { overflow: hidden; scroll-margin-top: var(--oa-space-4); }
+.op > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; cursor: pointer; list-style: none; min-height: 44px; }
+.op > summary::-webkit-details-marker { display: none; }
+.op > summary:hover { background: var(--oa-surface-hover); }
+.op[open] > summary { border-bottom: 1px solid var(--oa-border); }
+.op .path { font-family: var(--oa-font-mono); font-size: var(--oa-text-sm); font-weight: 600; overflow-wrap: anywhere; word-break: break-word; }
+.op .path.dep { text-decoration: line-through; color: var(--oa-muted); }
+.op .summary-text { flex: 1 1 160px; min-width: 0; color: var(--oa-muted); font-size: var(--oa-text-sm); overflow-wrap: anywhere; }
+.op .body { display: grid; gap: var(--oa-space-5); padding: var(--oa-space-4) var(--oa-space-5) var(--oa-space-5); }
+.op h3 { margin: 0 0 var(--oa-space-2); font-size: var(--oa-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted); }
+.api-params { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--oa-border); border-radius: var(--oa-radius); }
+.api-params > li { display: grid; gap: 2px 12px; padding: 8px 12px; border-bottom: 1px solid var(--oa-border); }
+.api-params > li:last-child { border-bottom: 0; }
+.api-params .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.api-name { font-family: var(--oa-font-mono); font-size: var(--oa-text-sm); font-weight: 600; overflow-wrap: anywhere; }
+.api-type { font-family: var(--oa-font-mono); font-size: var(--oa-text-xs); color: var(--oa-accent-strong); }
+.api-resp { display: grid; gap: var(--oa-space-2); padding: var(--oa-space-3) 0; border-bottom: 1px solid var(--oa-border); }
+.api-resp:last-child { border-bottom: 0; }
+.api-resp .head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.api-media { font-family: var(--oa-font-mono); font-size: var(--oa-text-xs); color: var(--oa-muted); }
+.schema { margin: 4px 0 0; padding: 0; list-style: none; font-size: var(--oa-text-sm); }
+.schema ul { margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 1px solid var(--oa-border); margin-left: 4px; }
+.schema li { padding: 3px 0; }
+.schema .row-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.schema .desc { color: var(--oa-muted); overflow-wrap: anywhere; }
+.schema .oa-badge { font-size: 11px; }
+.schema-box { padding: 8px 12px; border: 1px solid var(--oa-border); border-radius: var(--oa-radius); background: var(--oa-surface-2); overflow-x: auto; }
+.api-server { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.api-server code { overflow-wrap: anywhere; }
+.api-editor textarea { min-height: 240px; }
+@media (max-width: 900px) {
+  .api-layout { grid-template-columns: minmax(0, 1fr); }
+  .api-nav { display: none; }
+  .op .body { padding: var(--oa-space-3) var(--oa-space-4) var(--oa-space-4); }
+  .op > summary { padding: 10px 12px; }
+}

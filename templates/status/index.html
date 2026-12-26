@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--narrow">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Service status</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="who">Loading…</p>
+      </div>
+    </header>
+    <nav class="oa-tabs st-tabs" role="tablist" aria-label="Sections">
+      <button id="tab-status" type="button" role="tab" aria-selected="true">Status</button>
+      <button id="tab-log" type="button" role="tab" aria-selected="false">Changelog</button>
+    </nav>
+    <section id="tools" class="st-tools oa-edit-only" aria-label="Editor tools"></section>
+    <section id="view"></section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "label": "Meeting availability grid",
+  "description": "Everyone paints the slots they can attend; the group heatmap shows the best times",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Planning workshop availability",
+  "db_enabled": true,
+  "order": 10,
+  "entry_file": "index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "label": "OpenAPI reference",
+  "description": "Readable API reference rendered from an OpenAPI 3 JSON document, editable by editors",
+  "badge": "DocDB",
+  "placeholder": "e.g. Payments API reference",
+  "db_enabled": true,
+  "order": 16,
+  "entry_file": "index.html"
+}

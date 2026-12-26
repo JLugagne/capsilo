@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <header class="top">
+      <h1>{{title}}</h1>
+      <span id="sample-badge" class="oa-badge oa-badge--accent" hidden>Sample</span>
+      <span class="oa-pill oa-read-only">Read only</span>
+      <span class="oa-spacer"></span>
+      <span id="status" class="oa-muted oa-small" role="status">Loading…</span>
+    </header>
+    <div id="sample-note" class="oa-callout oa-edit-only" hidden>
+      <span>This is a sample map. Edit it freely, or keep it as your starting point.</span>
+      <button id="keep" type="button" class="oa-btn--sm">Keep this sample</button>
+    </div>
+    <div class="tools">
+      <div id="toolbar" class="oa-toolbar" role="toolbar" aria-label="Map tools"></div>
+      <div class="oa-field edit-field oa-edit-only">
+        <label for="label">Selected idea</label>
+        <input id="label" maxlength="80" placeholder="Select an idea to rename it" disabled />
+      </div>
+    </div>
+    <div id="canvas" tabindex="0" aria-label="Mind map canvas">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map"></svg>
+    </div>
+    <p id="keys" class="oa-xs oa-muted oa-edit-only keys"><kbd>Tab</kbd> child · <kbd>Enter</kbd> sibling · <kbd>F2</kbd> rename · <kbd>Del</kbd> delete · arrows move · drag to pan, scroll or pinch to zoom</p>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/_runtime/libs/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="oa-page oa-page--narrow oa-stack">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Live metrics</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="who">Loading…</p>
+      </div>
+      <div class="oa-row">
+        <span class="oa-pill oa-read-only">Read only</span>
+        <button class="oa-btn--primary oa-write-only" id="new-btn" type="button">New metric</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Metrics</span><span class="oa-stat__value" id="stat-count">0</span></div>
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Average</span><span class="oa-stat__value" id="stat-avg">-</span></div>
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Highest</span><span class="oa-stat__value" id="stat-max">-</span></div>
+    </section>
+
+    <section class="oa-card" id="chart-card" hidden>
+      <div class="chart-box"><canvas id="chart" aria-label="Metric values"></canvas></div>
+    </section>
+
+    <section class="oa-stack oa-stack--sm">
+      <div class="oa-field search">
+        <label for="search">Filter</label>
+        <input id="search" type="search" maxlength="80" placeholder="Search by metric name" />
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <dialog class="oa-dialog" id="entry-dialog" aria-labelledby="dialog-title">
+    <form id="entry-form" class="oa-dialog__body oa-stack">
+      <h2 id="dialog-title">New metric</h2>
+      <div class="oa-field"><label for="label-in">Name</label><input id="label-in" maxlength="80" required /></div>
+      <div class="oa-field"><label for="val-in">Value</label><input id="val-in" type="number" step="any" value="0" required /></div>
+      <div class="oa-dialog__actions">
+        <button type="button" id="cancel-btn">Cancel</button>
+        <button type="submit" class="oa-btn--primary" id="save-btn">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

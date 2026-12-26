@@ -1,0 +1,9 @@
+{
+  "label": "Quiz / flashcards / onboarding",
+  "description": "Flip cards, multiple-choice quiz with a score and a personal onboarding checklist, authored by editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. New hire onboarding",
+  "db_enabled": true,
+  "order": 23,
+  "entry_file": "index.html"
+}

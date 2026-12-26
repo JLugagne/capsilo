@@ -1,0 +1,348 @@
+version: 3
+workdir: .
+allow:
+  depOnAnyVendor: true
+  deepScan: false
+  ignoreNotFoundComponents: true
+
+exclude:
+  - ".claude"
+
+excludeFiles:
+  - "^.*_test\\.go$"
+
+components:
+  identity_domain:
+    in: "internal/identity/domain/**"
+  identity_app:
+    in: "internal/identity/app/**"
+  identity_inbound:
+    in: "internal/identity/inbound/**"
+  identity_outbound:
+    in: "internal/identity/outbound/**"
+  identity_config:
+    in: "internal/identity/config/**"
+  identity_composition:
+    in: "internal/identity"
+
+  docdb_domain:
+    in: "internal/docdb/domain/**"
+  docdb_app:
+    in: "internal/docdb/app/**"
+  docdb_inbound:
+    in: "internal/docdb/inbound/**"
+  docdb_outbound:
+    in: "internal/docdb/outbound/**"
+  docdb_config:
+    in: "internal/docdb/config/**"
+  docdb_composition:
+    in: "internal/docdb"
+
+  artefacts_domain:
+    in: "internal/artefacts/domain/**"
+  artefacts_app:
+    in: "internal/artefacts/app/**"
+  artefacts_inbound:
+    in: "internal/artefacts/inbound/**"
+  artefacts_outbound:
+    in: "internal/artefacts/outbound/**"
+  artefacts_bridge:
+    in: "internal/artefacts/bridge/**"
+  artefacts_config:
+    in: "internal/artefacts/config/**"
+  artefacts_composition:
+    in: "internal/artefacts"
+
+  renderer_domain:
+    in: "internal/renderer/domain/**"
+  renderer_app:
+    in: "internal/renderer/app/**"
+  renderer_inbound:
+    in: "internal/renderer/inbound/**"
+  renderer_outbound:
+    in: "internal/renderer/outbound/**"
+  renderer_bridge:
+    in: "internal/renderer/bridge/**"
+  renderer_config:
+    in: "internal/renderer/config/**"
+  renderer_composition:
+    in: "internal/renderer"
+
+  mcp_domain:
+    in: "internal/mcp/domain/**"
+  mcp_app:
+    in: "internal/mcp/app/**"
+  mcp_inbound:
+    in: "internal/mcp/inbound/**"
+  mcp_outbound:
+    in: "internal/mcp/outbound/**"
+  mcp_bridge:
+    in: "internal/mcp/bridge/**"
+  mcp_config:
+    in: "internal/mcp/config/**"
+  mcp_composition:
+    in: "internal/mcp"
+
+  admin_domain:
+    in: "internal/admin/domain/**"
+  admin_app:
+    in: "internal/admin/app/**"
+  admin_inbound:
+    in: "internal/admin/inbound/**"
+  admin_outbound:
+    in: "internal/admin/outbound/**"
+  admin_bridge:
+    in: "internal/admin/bridge/**"
+  admin_composition:
+    in: "internal/admin"
+
+  shared_pkg:
+    in: "internal/pkg/**"
+  public_pkg:
+    in: "pkg/**"
+  web_assets:
+    in: "web"
+  skill_assets:
+    in: "skills"
+  template_assets:
+    in: "templates"
+  cmd:
+    in: "cmd/**"
+  entrypoint:
+    in: "."
+
+deps:
+  identity_domain:
+    mayDependOn:
+      - identity_domain
+  identity_app:
+    mayDependOn:
+      - identity_domain
+      - shared_pkg
+  identity_inbound:
+    mayDependOn:
+      - identity_domain
+      - identity_inbound
+      - shared_pkg
+      - public_pkg
+  identity_outbound:
+    mayDependOn:
+      - identity_domain
+      - identity_outbound
+      - shared_pkg
+  identity_config:
+    mayDependOn:
+      - identity_domain
+  identity_composition:
+    mayDependOn:
+      - identity_domain
+      - identity_app
+      - identity_inbound
+      - identity_outbound
+      - identity_config
+      - shared_pkg
+      - public_pkg
+
+  docdb_domain:
+    mayDependOn:
+      - docdb_domain
+  docdb_app:
+    mayDependOn:
+      - docdb_domain
+      - shared_pkg
+  docdb_inbound:
+    mayDependOn:
+      - docdb_domain
+      - docdb_inbound
+      - shared_pkg
+      - public_pkg
+  docdb_outbound:
+    mayDependOn:
+      - docdb_domain
+      - docdb_outbound
+      - shared_pkg
+  docdb_config:
+    mayDependOn:
+      - docdb_domain
+  docdb_composition:
+    mayDependOn:
+      - docdb_domain
+      - docdb_app
+      - docdb_inbound
+      - docdb_outbound
+      - docdb_config
+      - shared_pkg
+      - public_pkg
+
+  artefacts_domain:
+    mayDependOn:
+      - artefacts_domain
+  artefacts_app:
+    mayDependOn:
+      - artefacts_domain
+      - shared_pkg
+  artefacts_inbound:
+    mayDependOn:
+      - artefacts_domain
+      - artefacts_inbound
+      - shared_pkg
+      - public_pkg
+  artefacts_outbound:
+    mayDependOn:
+      - artefacts_domain
+      - artefacts_outbound
+      - shared_pkg
+  artefacts_bridge:
+    mayDependOn:
+      - artefacts_domain
+      - identity_domain
+      - docdb_domain
+  artefacts_config:
+    mayDependOn:
+      - artefacts_domain
+  artefacts_composition:
+    mayDependOn:
+      - artefacts_domain
+      - artefacts_app
+      - artefacts_inbound
+      - artefacts_outbound
+      - artefacts_bridge
+      - artefacts_config
+      - identity_domain
+      - docdb_domain
+      - shared_pkg
+      - public_pkg
+      - template_assets
+
+  renderer_domain:
+    mayDependOn:
+      - renderer_domain
+  renderer_app:
+    mayDependOn:
+      - renderer_domain
+      - shared_pkg
+  renderer_inbound:
+    mayDependOn:
+      - renderer_domain
+      - renderer_inbound
+      - shared_pkg
+      - public_pkg
+  renderer_outbound:
+    mayDependOn:
+      - renderer_domain
+      - renderer_outbound
+      - shared_pkg
+  renderer_bridge:
+    mayDependOn:
+      - renderer_domain
+      - identity_domain
+      - artefacts_domain
+  renderer_config:
+    mayDependOn:
+      - renderer_domain
+  renderer_composition:
+    mayDependOn:
+      - renderer_domain
+      - renderer_app
+      - renderer_inbound
+      - renderer_outbound
+      - renderer_bridge
+      - renderer_config
+      - identity_domain
+      - artefacts_domain
+      - shared_pkg
+      - public_pkg
+
+  mcp_domain:
+    mayDependOn:
+      - mcp_domain
+  mcp_app:
+    mayDependOn:
+      - mcp_domain
+      - shared_pkg
+  mcp_inbound:
+    mayDependOn:
+      - mcp_domain
+      - mcp_inbound
+      - shared_pkg
+      - public_pkg
+  mcp_outbound:
+    mayDependOn:
+      - mcp_domain
+      - mcp_outbound
+      - shared_pkg
+  mcp_bridge:
+    mayDependOn:
+      - mcp_domain
+      - identity_domain
+      - artefacts_domain
+  mcp_config:
+    mayDependOn:
+      - mcp_domain
+  mcp_composition:
+    mayDependOn:
+      - mcp_domain
+      - mcp_app
+      - mcp_inbound
+      - mcp_outbound
+      - mcp_bridge
+      - mcp_config
+      - identity_domain
+      - artefacts_domain
+      - shared_pkg
+      - public_pkg
+      - skill_assets
+
+  admin_domain:
+    mayDependOn:
+      - admin_domain
+  admin_app:
+    mayDependOn:
+      - admin_domain
+      - shared_pkg
+  admin_inbound:
+    mayDependOn:
+      - admin_domain
+      - admin_inbound
+      - shared_pkg
+      - public_pkg
+  admin_outbound:
+    mayDependOn:
+      - admin_domain
+      - admin_outbound
+      - shared_pkg
+  admin_bridge:
+    mayDependOn:
+      - admin_domain
+      - identity_domain
+      - artefacts_domain
+      - docdb_domain
+  admin_composition:
+    mayDependOn:
+      - admin_domain
+      - admin_app
+      - admin_inbound
+      - admin_outbound
+      - admin_bridge
+      - identity_domain
+      - artefacts_domain
+      - docdb_domain
+      - shared_pkg
+      - public_pkg
+
+  shared_pkg:
+    mayDependOn:
+      - shared_pkg
+  entrypoint:
+    mayDependOn:
+      - cmd
+  cmd:
+    mayDependOn:
+      - identity_composition
+      - docdb_composition
+      - artefacts_composition
+      - renderer_composition
+      - mcp_composition
+      - admin_composition
+      - shared_pkg
+      - web_assets

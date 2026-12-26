@@ -1,0 +1,9 @@
+{
+  "label": "Dashboard / App + DocDB",
+  "description": "Animated Chart.js + PostgreSQL DocumentDB & SSO identity",
+  "badge": "Chart.js + DocDB",
+  "placeholder": "e.g. Product KPI Tracking Q4",
+  "db_enabled": true,
+  "order": 5,
+  "entry_file": "index.html"
+}

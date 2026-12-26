@@ -1,0 +1,15 @@
+.git
+.claude
+bin
+web/node_modules
+tests/
+docs/
+deploy/
+scripts/
+opencode.json
+*.local.yaml
+.env
+.env.*
+*.key
+*.pem
+tools/cdnlibs/node_modules

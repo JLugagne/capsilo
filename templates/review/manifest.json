@@ -1,0 +1,9 @@
+{
+  "label": "Code / security review",
+  "description": "Review documents in DocumentDB: findings, threaded comments, decisions and votes",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. PR-482 — Auth service security review",
+  "db_enabled": true,
+  "order": 25,
+  "entry_file": "index.html"
+}

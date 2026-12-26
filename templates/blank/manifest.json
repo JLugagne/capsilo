@@ -1,0 +1,9 @@
+{
+  "label": "Blank page",
+  "description": "Minimal HTML/CSS/JS ready to code",
+  "badge": "Pure HTML",
+  "placeholder": "e.g. My interactive prototype",
+  "db_enabled": false,
+  "order": 100,
+  "entry_file": "index.html"
+}

@@ -1,0 +1,1 @@
+{ "docdb": { "rules": { "default": "owner_write", "collections": { "pm_meta": "editor_only", "pm_timeline": "editor_only", "pm_actions": "editor_only" } } } }

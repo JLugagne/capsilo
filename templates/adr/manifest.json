@@ -1,0 +1,9 @@
+{
+  "label": "Decision log / ADR",
+  "description": "Numbered architecture decision records with status, context and consequences, searchable and filterable",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Platform decisions",
+  "db_enabled": true,
+  "order": 20,
+  "entry_file": "index.html"
+}

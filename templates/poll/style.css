@@ -1,0 +1,25 @@
+.q h3 { margin: 0; font-size: var(--oa-text-md); }
+.q { display: grid; gap: var(--oa-space-3); }
+.choices { display: grid; gap: var(--oa-space-2); }
+.choice { display: flex; align-items: center; gap: var(--oa-space-3); padding: var(--oa-space-3) var(--oa-space-4); min-height: 44px; border: 1px solid var(--oa-border); border-radius: var(--oa-radius-sm); background: var(--oa-surface); cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+.choice:hover { border-color: var(--oa-border-strong); }
+.choice:has(input:checked) { border-color: var(--oa-accent-border); background: var(--oa-accent-soft); }
+.choice:has(input:disabled) { cursor: default; }
+.rating { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--oa-space-2); }
+.rate { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--oa-border); border-radius: var(--oa-radius-sm); background: var(--oa-surface); font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+.rate:hover { border-color: var(--oa-border-strong); }
+.rate:has(input:checked) { border-color: var(--oa-accent-border); background: var(--oa-accent-soft); color: var(--oa-accent-strong); }
+.rate:has(input:focus-visible), .choice:has(input:focus-visible) { box-shadow: var(--oa-ring); }
+.rate:has(input:disabled) { cursor: default; }
+.rate-ends { display: flex; justify-content: space-between; color: var(--oa-muted); font-size: var(--oa-text-xs); }
+.res-row { display: grid; gap: 6px; }
+.res-row .top { display: flex; justify-content: space-between; gap: var(--oa-space-3); font-size: var(--oa-text-sm); }
+.res-row .top span:first-child { overflow-wrap: anywhere; }
+.texts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--oa-space-2); }
+.texts li { padding: var(--oa-space-3); background: var(--oa-surface-2); border-radius: var(--oa-radius-sm); overflow-wrap: anywhere; white-space: pre-wrap; }
+.bq { display: grid; gap: var(--oa-space-3); }
+.submit-bar { display: flex; align-items: center; gap: var(--oa-space-3); flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .choice { min-height: 48px; }
+  .rate { min-height: 48px; }
+}

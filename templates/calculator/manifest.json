@@ -1,0 +1,9 @@
+{
+  "label": "Pricing / ROI calculator",
+  "description": "Tiered pricing, discounts, payback period and a cumulative cost-versus-savings chart",
+  "badge": "Interactive",
+  "placeholder": "e.g. Acme platform business case",
+  "db_enabled": false,
+  "order": 15,
+  "entry_file": "index.html"
+}

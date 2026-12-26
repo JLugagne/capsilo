@@ -1,0 +1,9 @@
+{
+  "label": "Document / RFC",
+  "description": "Rich spec, auto table of contents, Mermaid, KaTeX formulas & PDF",
+  "badge": "Doc + Mermaid + KaTeX",
+  "placeholder": "e.g. RFC-042 — Platform Architecture",
+  "db_enabled": false,
+  "order": 3,
+  "entry_file": "index.html"
+}

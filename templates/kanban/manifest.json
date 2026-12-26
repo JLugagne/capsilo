@@ -1,0 +1,9 @@
+{
+  "label": "Kanban board",
+  "description": "Live drag-and-drop board with To do / Doing / Done columns shared by every contributor",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Sprint 12 board",
+  "db_enabled": true,
+  "order": 7,
+  "entry_file": "index.html"
+}

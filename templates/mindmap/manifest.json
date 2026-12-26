@@ -1,0 +1,9 @@
+{
+  "label": "Mind map / org chart",
+  "description": "Collaborative tree with Yjs co-editing: switch between a mind map and a top-down org chart, with zoom and fullscreen",
+  "badge": "Live + Yjs",
+  "placeholder": "e.g. Product strategy map",
+  "db_enabled": false,
+  "order": 12,
+  "entry_file": "index.html"
+}

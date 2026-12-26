@@ -1,0 +1,9 @@
+{
+  "label": "Interactive tutorial",
+  "description": "Step-by-step guide with code snippets, a table of contents and per-device progress, written by editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Getting started guide",
+  "db_enabled": true,
+  "order": 24,
+  "entry_file": "index.html"
+}

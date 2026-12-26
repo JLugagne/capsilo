@@ -1,0 +1,38 @@
+.tut { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: var(--oa-space-5); align-items: start; }
+.tut-toc { position: sticky; top: var(--oa-space-4); display: grid; gap: 2px; padding: var(--oa-space-2); }
+.tut-toc button {
+  display: flex; align-items: center; gap: 10px; width: 100%; justify-content: flex-start; height: auto; min-height: 36px;
+  padding: 6px 10px; border: 0; background: transparent; box-shadow: none;
+  text-align: left; font-weight: 500; color: var(--oa-fg-2);
+}
+.tut-toc button:hover { background: var(--oa-surface-hover); }
+.tut-toc button[aria-current='step'] { background: var(--oa-accent-soft); color: var(--oa-accent-strong); font-weight: 600; }
+.tut-num {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--oa-border-strong); font-size: var(--oa-text-xs); font-weight: 600; color: var(--oa-muted);
+}
+.tut-num.is-done { background: var(--oa-ok); border-color: var(--oa-ok); color: var(--oa-surface); }
+.tut-num svg { width: 12px; height: 12px; }
+.tut-picker { display: none; }
+.tut-step { display: grid; gap: var(--oa-space-4); padding: var(--oa-space-6); }
+.tut-step h2 { font-size: var(--oa-text-2xl); letter-spacing: -0.02em; }
+.tut-code { border-radius: var(--oa-radius); background: var(--oa-code-bg); color: var(--oa-code-fg); overflow: hidden; }
+.tut-code__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px 4px 14px; border-bottom: 1px solid rgb(255 255 255 / 0.1); font-size: var(--oa-text-xs); color: var(--oa-faint); }
+.tut-code__bar button { color: var(--oa-code-fg); background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.16); }
+.tut-code__bar button:hover { background: rgb(255 255 255 / 0.16); }
+.tut-code pre { margin: 0; padding: 14px; overflow-x: auto; font-family: var(--oa-font-mono); font-size: var(--oa-text-sm); line-height: 1.6; background: transparent; color: inherit; border: 0; }
+.tut-nav { display: flex; justify-content: space-between; gap: var(--oa-space-2); flex-wrap: wrap; }
+.tut-tools { padding-top: var(--oa-space-3); border-top: 1px solid var(--oa-border); }
+.tut-form { display: grid; gap: var(--oa-space-3); }
+.tut-form textarea[name='code'] { font-family: var(--oa-font-mono); }
+.tut-dialog { width: min(560px, calc(100vw - 32px)); }
+.tut-dialog .oa-dialog__actions { padding: 0; }
+@media (max-width: 760px) {
+  .tut { grid-template-columns: minmax(0, 1fr); }
+  .tut-toc { display: none; }
+  .tut-picker { display: grid; }
+  .tut-step { padding: var(--oa-space-4); }
+  .tut-step h2 { font-size: var(--oa-text-xl); }
+  .tut-nav > button, .tut-tools button, .tut-code__bar button { min-height: 40px; }
+  .tut-nav > button { flex: 1; }
+}

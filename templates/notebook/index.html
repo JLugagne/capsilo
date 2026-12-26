@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--narrow">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Notebook</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="sub">Loading…</p>
+      </div>
+      <div class="oa-row" id="head-actions"></div>
+    </header>
+    <details class="oa-card oa-card--tight nb-help">
+      <summary>Language reference</summary>
+      <div class="oa-stack oa-stack--sm">
+        <p class="oa-muted">Cells run top to bottom. <code>name = expression</code> defines a variable and the last expression is displayed. No JavaScript is evaluated: this is a small sandboxed language with numbers, strings, arrays, objects and lambdas (<code>x =&gt; x * 2</code>).</p>
+        <p class="oa-muted"><strong>Functions:</strong> <code>range sum mean median min max map filter reduce sort zip cumsum linspace len round sqrt pow abs floor ceil log exp sin cos tan</code>, plus <code>PI</code> and <code>E</code>.</p>
+        <p class="oa-muted"><strong>Charts:</strong> <code>line|bar|dot &lt;expression&gt;</code> where the expression is an array of numbers, <code>[x, y]</code> pairs or <code>{x, y}</code> objects.</p>
+      </div>
+    </details>
+    <div id="notice" class="oa-stack"></div>
+    <section id="cells" class="nb-cells"></section>
+    <div id="add" class="nb-add oa-edit-only" hidden>
+      <span class="oa-muted oa-small">Add a cell</span>
+      <button id="add-md" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Markdown</button>
+      <button id="add-calc" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Calculation</button>
+      <button id="add-chart" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chart</button>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

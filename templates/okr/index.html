@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">OKRs</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="who">Loading…</p>
+      </div>
+      <span class="oa-pill oa-read-only">Read only</span>
+    </header>
+    <div class="oa-stack">
+      <section id="summary" class="oa-card okr-summary" aria-label="Overall progress"></section>
+      <form id="new-obj" class="oa-card oa-card--tight okr-compose oa-write-only">
+        <div class="oa-field">
+          <label for="obj-title">New objective</label>
+          <input id="obj-title" maxlength="200" placeholder="e.g. Make onboarding effortless" required />
+        </div>
+        <button type="submit" class="oa-btn--primary">Add objective</button>
+      </form>
+      <div id="notice"></div>
+      <section id="list" class="okr-list"></section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

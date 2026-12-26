@@ -1,0 +1,126 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: capsilo
+      POSTGRES_USER: capsilo_admin
+      POSTGRES_PASSWORD: capsilo_admin_dev_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capsilo_admin -d capsilo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CAPSILO_POSTGRES__DSN: postgres://capsilo_admin:capsilo_admin_dev_password@postgres:5432/capsilo?sslmode=disable
+      CAPSILO_POSTGRES__FRONTEND_PASSWORD: capsilo_frontend_limited_password
+    command:
+      - migrate
+      - --frontend-role=capsilo_renderer
+    restart: "no"
+
+  # Backend + MCP pod (always co-located for security; owns admin PG, SSO/OAuth & /mcp)
+  backend:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["serve-backend"]
+    environment:
+      CAPSILO_SERVER__ADDR: ":8081"
+      CAPSILO_SERVER__APP_HOST: "app.localhost:8080"
+      CAPSILO_SERVER__APP_SCHEME: "http"
+      CAPSILO_SERVER__ARTEFACT_HOST: "usercontent.localhost:8080"
+      CAPSILO_SERVER__COOKIE_SECURE: "false"
+      CAPSILO_POSTGRES__DSN: "postgres://capsilo_admin:capsilo_admin_dev_password@postgres:5432/capsilo?sslmode=disable"
+      CAPSILO_DOCDB__ADMIN_DSN: "postgres://capsilo_admin:capsilo_admin_dev_password@postgres:5432/capsilo?sslmode=disable"
+      CAPSILO_DOCDB__DEFAULT_MAX_SIZE_BYTES: "10485760"
+      CAPSILO_DOCDB__HARD_MAX_SIZE_BYTES: "104857600"
+      CAPSILO_SECURITY__MASTER_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      CAPSILO_AUTH__DEV_LOGIN_ENABLED: "true"
+      # Members of these SSO groups get the admin console (dev login lets you pick groups).
+      CAPSILO_AUTH__ADMIN_GROUPS: "admins"
+      CAPSILO_AUTH__OIDC__ENABLED: "false"
+      # To test real OIDC with Dex below, set CAPSILO_AUTH__OIDC__ENABLED=true:
+      CAPSILO_AUTH__OIDC__ISSUER_URL: "http://dex:5556/dex"
+      CAPSILO_AUTH__OIDC__CLIENT_ID: "capsilo"
+      CAPSILO_AUTH__OIDC__CLIENT_SECRET: "capsilo-dex-secret"
+      CAPSILO_AUTH__OIDC__REDIRECT_URL: "http://app.localhost:8080/auth/oidc/callback"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/readyz >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  # Frontend + Isolated Renderer pod (LIMITED PostgreSQL role; zero access to sessions/PATs/OAuth/DDL; NO /mcp)
+  frontend:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["serve-frontend"]
+    environment:
+      CAPSILO_SERVER__ADDR: ":8080"
+      CAPSILO_SERVER__APP_HOST: "app.localhost:8080"
+      CAPSILO_SERVER__APP_SCHEME: "http"
+      CAPSILO_SERVER__ARTEFACT_HOST: "usercontent.localhost:8080"
+      CAPSILO_SERVER__COOKIE_SECURE: "false"
+      CAPSILO_POSTGRES__FRONTEND_DSN: "postgres://capsilo_renderer:capsilo_frontend_limited_password@postgres:5432/capsilo?sslmode=disable"
+      CAPSILO_SECURITY__MASTER_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      CAPSILO_AUTH__DEV_LOGIN_ENABLED: "true"
+      # Heavy libraries (DuckDB-WASM, Pyodide) baked into the image, served from
+      # cdn.usercontent.localhost:8080/libs/ (empty: "not available").
+      CAPSILO_RUNTIME__EXTRA_LIBS_DIR: "/usr/share/capsilo/libs"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/readyz >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # Two-host ingress gateway mirroring the k3s Traefik IngressRoutes:
+  # - App host (app.localhost, localhost): /api, /auth, /oauth, /.well-known, /mcp -> backend:8081;
+  #   /_r/<uuid>/* (Host-Shell render APIs: ticket exchange, DocDB proxy, WebSocket) and
+  #   / (SPA, /a/<uuid>, /edit/a/<uuid>) -> frontend:8080.
+  # - Artefact hosts (<uuid>.usercontent.localhost, and the bare domain): everything ->
+  #   frontend:8080 only. Each artefact has its own origin on a SEPARATE registrable domain
+  #   from the app; the Go renderer validates the exact <uuid>.<domain> host and 404s the rest.
+  #   Artefact hosts never reach the backend, /api, /auth, /oauth or /mcp.
+  # - Library host (cdn.usercontent.localhost): GET/HEAD /libs/ -> frontend:8080 only, the
+  #   platform's static runtime libraries (never artefact content, never cookies).
+  gateway:
+    image: nginx:1.31-alpine
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    volumes:
+      - ./deploy/nginx/docker-compose.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # Optional local OIDC IdP with groups for SSO testing
+  dex:
+    image: ghcr.io/dexidp/dex:v2.46.1
+    profiles: ["oidc"]
+    volumes:
+      - ./deploy/dex/config.yaml:/etc/dex/config.yaml:ro
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    ports:
+      - "127.0.0.1:5556:5556"
+
+volumes:
+  pgdata:

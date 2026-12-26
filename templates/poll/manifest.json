@@ -1,0 +1,9 @@
+{
+  "label": "Poll / survey / form",
+  "description": "Multiple-choice, rating and free-text questions with live results and CSV export",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Team offsite survey",
+  "db_enabled": true,
+  "order": 8,
+  "entry_file": "index.html"
+}

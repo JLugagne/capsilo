@@ -1,0 +1,9 @@
+{
+  "label": "Status page / changelog",
+  "description": "Component health, incident timeline and release notes: public to read, editors publish",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Acme status",
+  "db_enabled": true,
+  "order": 18,
+  "entry_file": "index.html"
+}

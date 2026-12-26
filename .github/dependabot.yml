@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      go-deps: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    groups:
+      web-deps: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /tests/e2e-playwright
+    schedule: { interval: weekly }
+    groups:
+      e2e-deps: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /tests/templates-preview
+    schedule: { interval: weekly }
+    groups:
+      templates-preview-deps: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /tools/cdnlibs
+    schedule: { interval: weekly }
+    groups:
+      cdnlibs-deps: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+  # Note: Dependabot does not support raw Kubernetes YAML manifests (deploy/k3s/*.yaml);
+  # bump deploy/k3s/kustomization.yaml images[].newTag and postgres.yaml tags on releases.

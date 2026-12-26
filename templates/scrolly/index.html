@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Explainer</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="summary">Scroll to follow the story.</p>
+      </div>
+      <div class="oa-row">
+        <span class="oa-badge oa-badge--accent" id="sample-badge" hidden>Sample</span>
+        <span class="oa-pill oa-read-only">Read only</span>
+        <button type="button" id="new-step" class="oa-btn--primary oa-edit-only" hidden>New step</button>
+      </div>
+    </header>
+    <div id="callout"></div>
+    <div class="scrolly">
+      <figure class="oa-card sticky" aria-live="polite">
+        <div id="disc" class="disc" role="img" aria-label="Progress figure"><div id="value">0%</div></div>
+        <div class="fig-side">
+          <figcaption id="caption"></figcaption>
+          <div class="meter"><span id="fill" style="width:0%"></span></div>
+          <span class="oa-xs oa-muted" id="position"></span>
+        </div>
+      </figure>
+      <section id="story" aria-label="Story"></section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

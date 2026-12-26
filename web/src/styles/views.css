@@ -1,0 +1,14 @@
+/* Owner view counts and public link password */
+.views-panel { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 12px; background: var(--surface); }
+.views-ranges { display: flex; gap: 4px; flex-wrap: wrap; }
+.views-svg { width: 100%; height: auto; min-height: 60px; display: block; }
+.views-modal .views-svg { min-height: 320px; }
+.views-bar { fill: var(--accent); }
+.views-bar-empty { fill: var(--border); }
+.views-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+.views-modal { width: min(1100px, 96vw); max-width: 96vw; gap: 12px; }
+.pw-box { display: flex; flex-direction: column; gap: 8px; width: 100%; border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 10px 12px; }
+.pw-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pw-row .input { flex: 1; min-width: 200px; font-family: var(--font-mono, monospace); }
+.pw-reveal { font-family: var(--font-mono, monospace); overflow-wrap: anywhere; user-select: all; }
+.pw-gate { display: flex; flex-direction: column; gap: 12px; max-width: 420px; width: 100%; padding: 28px; }

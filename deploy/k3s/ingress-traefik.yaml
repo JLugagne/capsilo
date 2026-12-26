@@ -1,0 +1,187 @@
+# k3s Traefik IngressRoutes — TWO host families:
+#
+# 1. APP host (app.artefacts.example.com): control-plane API, Auth SSO/SAML, OAuth 2.1 and
+#    MCP -> capsilo-backend; SPA dashboard (/), full-screen viewer (/a/<uuid>), studio
+#    (/edit/a/<uuid>) and the Host-Shell render APIs (/_r/<uuid>/*, including visitor uploads
+#    on /_r/<uuid>/_files/*) -> capsilo-frontend. Traefik sets no body limit by default;
+#    a Buffering middleware, if you add one, must allow artefacts.visitor_file_max_bytes.
+#
+# 2. ARTEFACT hosts (<uuid>.u.example-usercontent.com and the bare artefact domain): EVERYTHING
+#    -> capsilo-frontend ONLY (never the backend, never /mcp). Each artefact has its own
+#    origin. The artefact domain MUST be a DIFFERENT registrable domain (site) than the app;
+#    config.Load refuses a same-site artefact domain. Listing the domain on the Public Suffix
+#    List is optional hardening for large multi-tenant public instances (not required, and the
+#    project does not submit domains to the PSL).
+#
+# 3. LIBRARY host (cdn.u.example-usercontent.com): -> capsilo-frontend ONLY, which
+#    serves GET/HEAD of the platform's static runtime libraries under /libs/ (ACAO *, CORP
+#    cross-origin, immutable cache, never cookies, never artefact content or APIs). The cdn
+#    label can never be an artefact (artefact labels are lowercase UUIDs only).
+#
+# DNS/TLS: wildcard DNS *.u.example-usercontent.com + a wildcard certificate (DNS-01 via
+# cert-manager) for the artefact domain; it also covers cdn.u.example-usercontent.com. The
+# app keeps its own single-host certificate.
+#
+# Access logs & capability URLs (AGENTS.md §3b):
+#   Presigned uploads (POST /api/v1/uploads/<token>) and render tokens (/t/<token>/*) carry
+#   bearer capabilities in the URL path. When Traefik access logs are enabled, disable them
+#   for those routes (Traefik v3+: `observability: { accessLogs: false }` on a dedicated
+#   PathPrefix(`/api/v1/uploads/`) route) or drop `RequestPath` / `RequestAddr` in Traefik's
+#   HelmChartConfig accessLog.fields so tokens never land in log aggregators.
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: capsilo-tls-12
+  namespace: capsilo
+spec:
+  minVersion: VersionTLS12
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: capsilo-hsts
+  namespace: capsilo
+spec:
+  headers:
+    stsSeconds: 31536000
+    stsPreload: false
+    forceSTSHeader: true
+---
+# Strip Cookie / Set-Cookie at the edge on artefact and CDN hosts as defense-in-depth
+# alongside the Go renderer's own no-cookie guarantees.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: capsilo-strip-cookies
+  namespace: capsilo
+spec:
+  headers:
+    customRequestHeaders:
+      Cookie: ""
+    customResponseHeaders:
+      Set-Cookie: ""
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: capsilo-redirect-https
+  namespace: capsilo
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: capsilo-buffering
+  namespace: capsilo
+spec:
+  buffering:
+    maxRequestBodyBytes: 31457280
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: capsilo-http-redirect
+  namespace: capsilo
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`app.artefacts.example.com`) || Host(`u.example-usercontent.com`) || Host(`cdn.u.example-usercontent.com`) || HostRegexp(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.u\.example-usercontent\.com$`)
+      kind: Rule
+      middlewares:
+        - name: capsilo-redirect-https
+      services:
+        - name: noop@internal
+          kind: TraefikService
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: capsilo
+  namespace: capsilo
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # Presigned uploads carry single-use bearer tokens in the URL path; disable access logs.
+    - match: Host(`app.artefacts.example.com`) && PathPrefix(`/api/v1/uploads/`)
+      kind: Rule
+      priority: 200
+      observability:
+        accessLogs: false
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-buffering
+      services:
+        - name: capsilo-backend
+          port: 80
+    - match: Host(`app.artefacts.example.com`) && (PathPrefix(`/api/`) || PathPrefix(`/auth/`) || PathPrefix(`/oauth/`) || PathPrefix(`/.well-known/`) || Path(`/mcp`) || PathPrefix(`/mcp/`))
+      kind: Rule
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-buffering
+      services:
+        - name: capsilo-backend
+          port: 80
+    - match: Host(`app.artefacts.example.com`)
+      kind: Rule
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-buffering
+      services:
+        - name: capsilo-frontend
+          port: 80
+  tls:
+    secretName: capsilo-tls
+    options:
+      name: capsilo-tls-12
+---
+# Per-artefact origins. Replace u.example-usercontent.com with your artefact domain.
+# The Go renderer validates the exact <uuid>.<artefact domain> Host and 404s every other
+# Host under the artefact domain (bare domain, nested labels, wrong port...).
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: capsilo-artefacts
+  namespace: capsilo
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`cdn.u.example-usercontent.com`) && PathPrefix(`/libs/`) && (Method(`GET`) || Method(`HEAD`))
+      kind: Rule
+      priority: 100
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-strip-cookies
+      services:
+        - name: capsilo-frontend
+          port: 80
+    # Render tokens live in the /t/<token>/ URL path; disable access logs.
+    - match: HostRegexp(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.u\.example-usercontent\.com$`) && PathPrefix(`/t/`)
+      kind: Rule
+      priority: 90
+      observability:
+        accessLogs: false
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-strip-cookies
+      services:
+        - name: capsilo-frontend
+          port: 80
+    - match: HostRegexp(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.u\.example-usercontent\.com$`) || Host(`u.example-usercontent.com`)
+      kind: Rule
+      middlewares:
+        - name: capsilo-hsts
+        - name: capsilo-strip-cookies
+      services:
+        - name: capsilo-frontend
+          port: 80
+  tls:
+    # Wildcard certificate for *.u.example-usercontent.com (placeholder).
+    secretName: capsilo-artefact-tls
+    options:
+      name: capsilo-tls-12

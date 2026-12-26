@@ -1,0 +1,9 @@
+{
+  "label": "Presentation 16:9",
+  "description": "Animated slides, progressive steps, Mermaid, notes & PDF",
+  "badge": "Slides + Mermaid",
+  "placeholder": "e.g. Product Keynote Q4 2026",
+  "db_enabled": false,
+  "order": 2,
+  "entry_file": "index.html"
+}

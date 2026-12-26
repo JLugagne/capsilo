@@ -1,0 +1,1 @@
+{ "docdb": { "rules": { "default": "owner_write", "collections": { "cards": "editor_only", "questions": "editor_only", "checklist": "editor_only" } } } }

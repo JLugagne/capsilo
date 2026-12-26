@@ -1,0 +1,9 @@
+{
+  "label": "Motion / Video (Remotion style)",
+  "description": "30fps timeline, springs, animated scenes & WebM export",
+  "badge": "Motion + WebM",
+  "placeholder": "e.g. Release Teaser v1.0",
+  "db_enabled": false,
+  "order": 4,
+  "entry_file": "index.html"
+}

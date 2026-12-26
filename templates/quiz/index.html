@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--narrow">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Learning hub</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="count">Loading…</p>
+      </div>
+      <div class="oa-row" id="head-actions"></div>
+    </header>
+    <nav class="oa-tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+    <section id="view" class="oa-stack quiz-view"></section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

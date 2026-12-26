@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Spreadsheet</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="who">Loading…</p>
+      </div>
+      <span class="oa-pill oa-read-only">Read only</span>
+    </header>
+    <div class="formula">
+      <span id="addr" class="addr" aria-live="polite">A1</span>
+      <input id="bar" aria-label="Formula bar" autocomplete="off" spellcheck="false" />
+    </div>
+    <p class="oa-hint oa-write-only">Type in a cell or here. Start with = for a formula, for example =SUM(A1:A5)*2 or =IF(B1&gt;10,"big","small"). Arrow keys move, Enter or F2 edits, Escape cancels.</p>
+    <div id="empty" class="oa-callout" hidden>
+      <div class="oa-stack oa-stack--sm">
+        <strong>This sheet is empty</strong>
+        <span class="oa-muted oa-write-only">Pick a cell and start typing, or begin with the first one.</span>
+        <span class="oa-muted oa-read-only">Cells show up here as soon as someone fills them in.</span>
+        <div class="oa-row oa-write-only"><button id="start" type="button" class="oa-btn--primary">Start in A1</button></div>
+      </div>
+    </div>
+    <div id="gridwrap" class="gridwrap"><table id="grid" class="grid" role="grid" aria-label="Spreadsheet cells"></table></div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+server:
+  addr: ":8080"
+  app_host: "app.localhost:8080"
+  app_scheme: "http"
+  # Artefact domain (host[:port]). Each artefact is served from its own dedicated origin
+  # <uuid>.<artefact_host>, e.g. https://<uuid>.usercontent.example-usercontent.com.
+  # It MUST be a different registrable domain (site) than app_host; config.Load refuses
+  # same-site values. That separation means the browser sends no app cookies to artefacts and
+  # every request they make to the app is cross-site. Without the Public Suffix List all
+  # artefacts of this instance are same-site with each other, so one artefact can set a
+  # Domain=<artefact_host> cookie that another artefact's JS can read (integrity only; it never
+  # affects the server or the app). Listing the domain on the PSL is optional hardening for
+  # large multi-tenant public instances; the project does not submit domains to the PSL.
+  artefact_host: "usercontent.localhost:8080"
+  # Optional; defaults to app_scheme.
+  artefact_scheme: "http"
+  cookie_secure: false
+  read_timeout: "15s"
+  write_timeout: "30s"
+  idle_timeout: "120s"
+  # Number of trusted reverse proxies appending to X-Forwarded-For (0 = direct, ignore XFF).
+  trusted_proxy_hops: 1
+
+postgres:
+  dsn: "postgres://postgres:postgres@localhost:5432/capsilo?sslmode=disable"
+  # Restricted least-privilege role used by serve-frontend (never identical to dsn).
+  frontend_dsn: "postgres://capsilo_renderer:CHANGE_ME@localhost:5432/capsilo?sslmode=disable"
+  max_conns: 20
+  min_conns: 2
+
+security:
+  # 32-byte hex or base64 master key for AES-256-GCM encryption of DocDB role passwords & tokens.
+  # Override via CAPSILO_SECURITY__MASTER_KEY in production (double underscore maps to '.').
+  master_key: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+auth:
+  session_ttl: "24h"
+  ticket_ttl: "30s"
+  render_token_ttl: "2h"
+  oauth_access_ttl: "1h"
+  # NEVER enable in production; set CAPSILO_AUTH__DEV_LOGIN_ENABLED=true only for local development.
+  dev_login_enabled: false
+  # SSO/SAML groups granted access to the aggregate-only admin console.
+  admin_groups: []
+  oidc:
+    enabled: false
+    issuer_url: ""
+    client_id: ""
+    client_secret: ""
+    redirect_url: "http://app.localhost:8080/auth/oidc/callback"
+    groups_claim: "groups"
+    scopes: ["openid", "profile", "email", "groups"]
+  saml:
+    enabled: false
+    entity_id: "http://app.localhost:8080/auth/saml/metadata"
+    acs_url: "http://app.localhost:8080/auth/saml/acs"
+    idp_metadata_url: ""
+    cert_path: ""
+    key_path: ""
+    groups_attribute: "groups"
+    email_attribute: "email"
+    name_attribute: "displayName"
+
+artefacts:
+  max_file_size_bytes: 5242880     # 5 MiB per file
+  max_version_size_bytes: 20971520 # 20 MiB per version
+  trash_retention: 720h # deleted artefacts stay restorable 30 days; 0 deletes immediately
+  user_quota_bytes: 0              # 0 = unlimited; per-user overrides can be set in admin console
+  visitor_file_max_bytes: 10485760 # 10 MiB default (max 25 MiB)
+
+docdb:
+  # Admin DSN with privileges to CREATE SCHEMA and CREATE ROLE (can be same PG server).
+  admin_dsn: "postgres://postgres:postgres@localhost:5432/capsilo?sslmode=disable"
+  default_max_size_bytes: 10485760  # 10 MiB default per artefact
+  hard_max_size_bytes: 104857600    # 100 MiB absolute ceiling
+  max_cached_pools: 64
+  pool_idle_ttl: "10m"
+
+renderer:
+  csp_extra_script_src: ""
+  csp_extra_style_src: ""
+  csp_extra_img_src: ""
+  csp_extra_connect_src: ""
+  csp_extra_font_src: ""
+
+runtime:
+  # Optional read-only directory of heavy CDN libs (DuckDB-WASM, Pyodide) baked into Docker image.
+  extra_libs_dir: ""
+
+notifications:
+  # Allowlisted webhook hosts (e.g. ["hooks.slack.com"]). Empty disables outbound webhooks.
+  webhook_hosts: []

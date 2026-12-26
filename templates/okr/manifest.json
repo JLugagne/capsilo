@@ -1,0 +1,9 @@
+{
+  "label": "OKR tracker",
+  "description": "Objectives and measurable key results with live progress bars and status",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Q1 company OKRs",
+  "db_enabled": true,
+  "order": 11,
+  "entry_file": "index.html"
+}

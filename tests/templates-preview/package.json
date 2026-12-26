@@ -1,0 +1,17 @@
+{
+  "name": "capsilo-templates-preview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast browser tests and screenshots for the starter templates, against a stubbed runtime (no Docker stack).",
+  "scripts": {
+    "test": "playwright test",
+    "serve": "node harness/server.mjs",
+    "shots": "SHOTS=1 playwright test specs/99-screenshots.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

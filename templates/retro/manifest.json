@@ -1,0 +1,9 @@
+{
+  "label": "Retro board",
+  "description": "Sticky notes in three columns, five votes per person and a shared facilitator timer",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. Sprint 12 retrospective",
+  "db_enabled": true,
+  "order": 9,
+  "entry_file": "index.html"
+}

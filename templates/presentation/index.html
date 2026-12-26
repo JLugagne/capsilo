@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/_runtime/libs/mermaid.min.js"></script>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide hero active" data-notes="Hook: an artefact is a live page you share with one link, not a file you attach. Keep this to 30 seconds.">
+      <span class="oa-eyebrow">CAPSILO · WHAT IT IS</span>
+      <h1>{{title}}</h1>
+      <p class="lead">A self-hosted platform for interactive web artefacts: boards, decks, dashboards and apps that run in the browser — shared with one link instead of attached as a file.</p>
+      <div class="oa-row chips">
+        <span class="oa-badge oa-badge--outline"><kbd>←</kbd><kbd>→</kbd> Navigate</span><span class="oa-badge oa-badge--outline"><kbd>Space</kbd> Next step</span><span class="oa-badge oa-badge--outline"><kbd>N</kbd> Notes</span><span class="oa-badge oa-badge--outline"><kbd>F</kbd> Fullscreen</span>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Reveal the three reasons one at a time with Space. Isolation is the one people remember.">
+      <span class="oa-eyebrow">01 · WHY IT IS USEFUL</span>
+      <h2>Three reasons teams use it</h2>
+      <div class="grid-3">
+        <div class="card" data-step="1">
+          <div class="num">01</div>
+          <h3>Isolated by design</h3>
+          <p>Every artefact runs on its own origin, on a different site than the app. A strict CSP, a locked iframe and a private MessageChannel keep user code away from cookies, sessions and /api.</p>
+        </div>
+        <div class="card" data-step="2">
+          <div class="num">02</div>
+          <h3>Live &amp; shared</h3>
+          <p>Co-editing, presence cursors, spatial comments, a per-artefact database, version history and shares by user or SSO group.</p>
+        </div>
+        <div class="card" data-step="3">
+          <div class="num">03</div>
+          <h3>Agent-native</h3>
+          <p>An authenticated MCP server lets agents create, search, diff and publish artefacts — and turn a comment into a new version.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Explain that the artefact origin is on a different registrable domain, and that the backend rejects every artefact origin on /api.">
+      <span class="oa-eyebrow">02 · HOW IT STAYS SAFE</span>
+      <h2>One origin per artefact</h2>
+      <div class="diagram-box">
+        <button type="button" class="oa-btn--sm oa-no-print zoom-open" data-zoom>Enlarge</button>
+        <div class="mermaid" id="diagram" role="img" aria-label="Request flow: the browser opens the Host Shell, which talks to the sandboxed iframe over a MessageChannel and to the frontend pod, which reads an isolated document database."></div>
+        <pre id="diagram-source" hidden>
+flowchart LR
+  U[Browser /a/uuid] --> H[Host Shell]
+  H -- MessageChannel --> I[Sandboxed iframe]
+  H -- Tab Bearer --> F[Frontend pod]
+  F --> DB[(Isolated DocDB)]
+        </pre>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Close on self-hosting and no vendor lock-in, then open the floor for questions.">
+      <span class="oa-eyebrow">03 · WHY IT MATTERS</span>
+      <h2>Your instance, your rules</h2>
+      <p class="lead">Your domain, your PostgreSQL, your SSO — OIDC or SAML, nothing leaves your stack. 24 built-in starters, full version history and read-only preview links. Share one link to a thing that stays alive instead of a screenshot that is stale tomorrow.</p>
+      <div class="oa-row chips">
+        <span class="oa-badge oa-badge--accent">Self-hosted</span><span class="oa-badge oa-badge--accent">Go + React</span><span class="oa-badge oa-badge--accent">MCP server</span><span class="oa-badge oa-badge--accent">24 starters</span>
+      </div>
+    </section>
+  </div>
+
+  <aside id="notes" class="notes oa-no-print" aria-live="polite" hidden></aside>
+  <footer class="hud oa-no-print">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="hud-row">
+      <span id="counter" class="oa-num">1 / 4</span>
+      <div class="hud-btns">
+        <button id="prev" type="button" class="oa-btn--icon" aria-label="Previous">←</button>
+        <button id="next" type="button" class="oa-btn--primary oa-btn--icon" aria-label="Next">→</button>
+        <button id="toggle-notes" type="button" aria-pressed="false">Notes (N)</button>
+        <button id="print-pdf" type="button">PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="oa-dialog zoom-dialog" id="zoom" aria-label="Diagram">
+    <div class="zoom-bar">
+      <strong>Diagram</strong>
+      <span class="oa-spacer"></span>
+      <button type="button" id="zoom-out" class="oa-btn--icon" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-fit">Fit</button>
+      <button type="button" id="zoom-in" class="oa-btn--icon" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-close" class="oa-btn--primary">Close</button>
+    </div>
+    <div class="zoom-body" id="zoom-body"></div>
+  </dialog>
+  <script type="module" src="/deck.js"></script>
+</body>
+</html>

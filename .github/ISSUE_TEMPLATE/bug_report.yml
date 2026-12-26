@@ -1,0 +1,76 @@
+name: Bug report
+description: Report a reproducible bug in Capsilo
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        **Security issues:** Do not use this form — report vulnerabilities privately via [GitHub Security Advisories](https://github.com/JLugagne/capsilo/security/advisories/new) (see `SECURITY.md`).
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag (e.g. `v0.29.0`) or commit SHA where the bug occurs.
+      placeholder: v0.29.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment_mode
+    attributes:
+      label: Deployment mode
+      options:
+        - Docker Compose (dev/default)
+        - Docker Compose (HTTPS e2e override)
+        - k3s / Kubernetes (Traefik)
+        - Standalone binary
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear and concise description of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps to reproduce the behavior.
+      placeholder: |
+        1. Configure ...
+        2. Open ...
+        3. Run ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. actual behavior
+      description: What you expected to happen, and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output
+      description: Paste any relevant backend, frontend, gateway, or browser console output. Redact secrets, tokens, DSNs, and passwords first.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment (optional)
+      description: Browser, PostgreSQL version, IdP (Authentik / Keycloak / Dex / SAML), reverse proxy details.
+    validations:
+      required: false

@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capsilo-frontend
+  namespace: capsilo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: capsilo-frontend
+  template:
+    metadata:
+      labels:
+        app: capsilo-frontend
+    spec:
+      automountServiceAccountToken: false
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: capsilo-frontend
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: frontend
+          image: ghcr.io/jlugagne/capsilo:0.29.0
+          args: ["serve-frontend"]
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: CAPSILO_SERVER__ADDR
+              value: ":8080"
+          envFrom:
+            - configMapRef:
+                name: capsilo-config
+            # ONLY mounts the restricted frontend secret (least-privilege PG role, NO admin_dsn, NO OIDC secret)
+            - secretRef:
+                name: capsilo-frontend-secret
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: capsilo-frontend
+  namespace: capsilo
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: capsilo-frontend
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: capsilo-frontend
+  namespace: capsilo
+spec:
+  selector:
+    app: capsilo-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

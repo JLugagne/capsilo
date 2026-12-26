@@ -1,0 +1,9 @@
+{
+  "label": "Roadmap / Gantt",
+  "description": "Lanes, dated milestones and progress on a zoomable Gantt chart with fullscreen, editable by editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. 2027 product roadmap",
+  "db_enabled": true,
+  "order": 21,
+  "entry_file": "index.html"
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--narrow oa-stack">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Blank page</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle">A blank page, ready to build on.</p>
+      </div>
+    </header>
+
+    <section class="oa-card oa-stack oa-stack--sm">
+      <div class="oa-card__head"><h2>Start here</h2><span class="oa-badge oa-badge--accent">Starter</span></div>
+      <p class="oa-muted">Replace everything inside <code>&lt;main&gt;</code> in <code>index.html</code>. This page already follows the light and dark theme and works on phones, thanks to the <code>oa-ui</code> kit linked in <code>&lt;head&gt;</code>.</p>
+      <div class="oa-row">
+        <button type="button">Secondary</button>
+        <button type="button" class="oa-btn--primary">Primary</button>
+        <button type="button" class="oa-btn--ghost">Ghost</button>
+        <span class="oa-badge oa-badge--ok">Badge</span>
+        <span class="oa-pill">Pill</span>
+      </div>
+      <div class="oa-field"><label for="name">Try it</label><input id="name" placeholder="Type your name" /></div>
+      <p id="greeting" class="oa-muted" aria-live="polite">Say hello to see JavaScript at work.</p>
+      <p class="oa-small oa-faint">Components and helpers: <code>/_runtime/libs/oa-ui@1/</code>. Also available: Chart.js, Mermaid, KaTeX, rough.js and motion under <code>/_runtime/libs/</code>.</p>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

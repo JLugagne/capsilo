@@ -1,0 +1,9 @@
+{
+  "label": "Scrollytelling explainer",
+  "description": "A narrative that updates a sticky figure as you scroll, with steps edited by editors",
+  "badge": "Live + DocDB",
+  "placeholder": "e.g. How our pipeline works",
+  "db_enabled": true,
+  "order": 22,
+  "entry_file": "index.html"
+}

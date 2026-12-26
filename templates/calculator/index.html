@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">ROI calculator</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle">Adjust the assumptions and the results update instantly. Values stay in this browser.</p>
+      </div>
+      <div class="oa-row">
+        <div class="oa-field cur"><label for="currency">Currency</label>
+          <select id="currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select>
+        </div>
+        <button id="reset" type="button">Reset assumptions</button>
+      </div>
+    </header>
+    <section id="hero" class="hero" aria-label="Headline results"></section>
+    <div class="calc">
+      <div class="oa-stack inputs">
+        <section class="oa-card oa-stack oa-stack--sm">
+          <h2>Pricing</h2>
+          <div id="inputs-pricing" class="oa-stack"></div>
+          <details class="tiers-box">
+            <summary>Volume tiers <span id="tier-count" class="oa-badge"></span></summary>
+            <p class="oa-hint">The highest tier whose "from seats" is not above your seat count sets the price of every seat.</p>
+            <div class="oa-table-wrap">
+              <table class="oa-table tiers">
+                <thead><tr><th scope="col">From seats</th><th scope="col">Price per seat / month</th><th scope="col"><span class="oa-sr-only">Actions</span></th></tr></thead>
+                <tbody id="tiers"></tbody>
+              </table>
+            </div>
+            <div class="oa-row"><button id="add-tier" type="button" class="oa-btn--sm">Add tier</button></div>
+          </details>
+        </section>
+        <section class="oa-card oa-stack oa-stack--sm">
+          <h2>Business case</h2>
+          <div id="inputs-roi" class="oa-stack"></div>
+        </section>
+      </div>
+      <div class="oa-stack results">
+        <section id="kpis" class="kpis" aria-label="Detailed results"></section>
+        <section id="chartcard" class="oa-card chartcard">
+          <div class="oa-card__head">
+            <div>
+              <h2>Cumulative cost, benefit and net</h2>
+              <ul id="legend" class="legend" aria-label="Legend"></ul>
+            </div>
+            <div class="oa-toolbar" role="toolbar" aria-label="Chart view">
+              <button id="zin" type="button" aria-label="Zoom in">+</button>
+              <button id="zout" type="button" aria-label="Zoom out">&minus;</button>
+              <button id="zreset" type="button">Reset view</button>
+              <span class="oa-sep"></span>
+              <button id="zfull" type="button" aria-pressed="false">Fullscreen</button>
+            </div>
+          </div>
+          <div id="stage" class="stage">
+            <svg id="chart" role="img" aria-label="Cumulative cost, benefit and net over time"></svg>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+          <p class="oa-hint">Hover or touch the chart to read a month. Zoom in to pan; scroll with Ctrl held to zoom.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

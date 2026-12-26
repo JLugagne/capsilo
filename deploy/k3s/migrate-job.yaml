@@ -1,0 +1,50 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: capsilo-migrate
+  namespace: capsilo
+spec:
+  backoffLimit: 5
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: capsilo-migrate
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: ghcr.io/jlugagne/capsilo:0.29.0
+          args:
+            - migrate
+            - --frontend-role=capsilo_renderer
+          envFrom:
+            - configMapRef:
+                name: capsilo-config
+            # Minimal secret with ONLY CAPSILO_POSTGRES__DSN + CAPSILO_POSTGRES__FRONTEND_PASSWORD
+            # (never mounts CAPSILO_SECURITY__MASTER_KEY or OIDC client secret, and never puts
+            # the frontend password into /proc/1/cmdline).
+            - secretRef:
+                name: capsilo-migrate-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop: ["ALL"]

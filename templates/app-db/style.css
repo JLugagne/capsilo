@@ -1,0 +1,17 @@
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--oa-space-3); }
+.chart-box { position: relative; height: 220px; }
+.search { max-width: 320px; }
+.name { font-weight: 500; }
+.actions { text-align: right; white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats > :first-child { grid-column: 1 / -1; }
+  .search { max-width: none; }
+  .oa-table thead { display: none; }
+  .oa-table, .oa-table tbody, .oa-table td { display: block; }
+  .oa-table tr { display: grid; grid-template-columns: 1fr auto; padding: var(--oa-space-3) var(--oa-space-4); border-bottom: 1px solid var(--oa-border); }
+  .oa-table td { padding: 2px 0; border: 0; text-align: left; }
+  .actions { grid-column: 1 / -1; margin-top: var(--oa-space-2); }
+  .actions button { min-height: 40px; }
+}

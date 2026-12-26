@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Code &amp; security review</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="summary">Loading…</p>
+      </div>
+      <div class="oa-row">
+        <span class="oa-pill oa-read-only">Read only</span>
+        <button type="button" id="new-review" class="oa-btn--primary oa-edit-only">New review</button>
+      </div>
+    </header>
+    <div class="rev-layout">
+      <aside class="rev-side" aria-label="Review documents">
+        <div class="rev-search">
+          <label class="oa-sr-only" for="rev-query">Search reviews</label>
+          <input id="rev-query" type="search" placeholder="Search reviews…" maxlength="120" />
+        </div>
+        <div id="rev-filters" class="oa-tabs" role="tablist" aria-label="Filter reviews by kind"></div>
+        <nav id="rev-list" class="rev-list" aria-label="Review documents"></nav>
+      </aside>
+      <section id="rev-detail" class="rev-detail oa-stack oa-stack--lg"></section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

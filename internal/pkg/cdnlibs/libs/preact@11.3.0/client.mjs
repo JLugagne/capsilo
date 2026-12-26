@@ -1,0 +1,1 @@
+import{render as n,hydrate as r,unmountComponentAtNode as u}from"./compat.mjs";function e(t){return{render:function(o){n(o,t)},unmount:function(){u(t)}}}function d(t,o){return r(o,t),e(t)}var m={createRoot:e,hydrateRoot:d};export{e as createRoot,m as default,d as hydrateRoot};

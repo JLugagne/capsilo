@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a new feature or enhancement aligned with the project scope
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing a large feature, please check [docs/roadmap.md](https://github.com/JLugagne/capsilo/blob/main/docs/roadmap.md) for planned, deferred, and explicitly dropped items.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem or workflow gap are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the solution you have in mind, including API/UI/MCP impact if applicable.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: roadmap_alignment
+    attributes:
+      label: Alignment with docs/roadmap.md
+      options:
+        - Extends an existing feature
+        - Matches a deferred roadmap item
+        - New proposal (not listed in roadmap)
+        - Unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: security_considerations
+    attributes:
+      label: Security / sandbox impact (optional)
+      description: Note whether this touches the iframe sandbox, CSP, cookies, host separation, PostgreSQL roles, anti-IDOR rules, or admin privileges (see `AGENTS.md`).
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context (optional)
+      description: Alternatives considered, examples, or links.
+    validations:
+      required: false

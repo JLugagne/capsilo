@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/_runtime/libs/katex.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/_runtime/libs/mermaid.min.js"></script>
+  <script src="/_runtime/libs/katex.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="toc oa-no-print">
+      <details id="toc" open>
+        <summary>Contents</summary>
+        <nav id="toc-nav" aria-label="Table of contents"></nav>
+      </details>
+      <button type="button" id="print" class="oa-btn--sm oa-btn--block">Download PDF</button>
+    </aside>
+
+    <article class="doc">
+      <header class="oa-header doc-head">
+        <div class="oa-header__titles">
+          <span class="oa-eyebrow">Technical document · RFC</span>
+          <h1>{{title}}</h1>
+          <p class="oa-subtitle">Living document with Mermaid diagrams, KaTeX equations and A4 PDF export.</p>
+        </div>
+        <span class="oa-badge oa-badge--warn">Draft</span>
+      </header>
+
+      <div class="oa-callout oa-no-print">
+        <div><strong>Collaboration tip.</strong> Use the Pin or Text button at the top of the page to drop a comment directly on a diagram, a formula or a paragraph.</div>
+      </div>
+
+      <div class="oa-prose">
+        <h2 id="context">1. Context and goals</h2>
+        <p>Replace this section with your requirements, meeting notes or technical specification. Because the document is plain HTML, CSS and JavaScript, you can embed any interactive diagram, filterable table or animated block.</p>
+        <ul>
+          <li>State the problem in one paragraph, then list the goals and the explicit non-goals.</li>
+          <li>Link every decision to the section that justifies it.</li>
+        </ul>
+
+        <h2 id="architecture">2. Architecture diagram</h2>
+        <p>The diagram below is drawn from text with Mermaid. Use <em>Enlarge</em> to zoom into the details.</p>
+        <figure class="diagram">
+          <button type="button" class="oa-btn--sm oa-no-print zoom-open" data-zoom>Enlarge</button>
+          <div class="mermaid" role="img" aria-label="Sequence diagram: the user opens the artefact in the Host Shell, which mounts the sandboxed frame; the frame sends database queries to the Host Shell over a MessageChannel, and the Host Shell reads an isolated PostgreSQL document database."></div>
+          <pre class="source" hidden>
+sequenceDiagram
+  autonumber
+  participant User as User
+  participant Shell as Host Shell
+  participant Frame as Artefact frame
+  participant DB as PostgreSQL DocDB
+  User->>Shell: Opens artefact
+  Shell->>Frame: Mounts the sandboxed frame
+  Frame->>Shell: RPC db:query
+  Shell->>DB: Isolated query
+  DB-->>Frame: JSONB results
+          </pre>
+          <figcaption>Figure 1. Opening an artefact and querying its database.</figcaption>
+        </figure>
+
+        <h2 id="metrics">3. Formula and sizing</h2>
+        <p>Target response time under the throughput constraint:</p>
+        <div class="math" data-tex="T_{p99} = T_{\text{render}} + \frac{N_{\text{docs}}}{R_{\text{index}}} \le 120\,\text{ms}"></div>
+
+        <h2 id="plan">4. Milestones</h2>
+        <div class="oa-table-wrap">
+          <table class="oa-table">
+            <thead><tr><th>Phase</th><th>Deliverable</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Phase 1</td><td>Architecture and security review</td><td><span class="oa-badge oa-badge--ok">Approved</span></td></tr>
+              <tr><td>Phase 2</td><td>Implementation and end-to-end tests</td><td><span class="oa-badge oa-badge--warn">In progress</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <dialog class="oa-dialog zoom-dialog" id="zoom" aria-label="Diagram">
+    <div class="zoom-bar">
+      <strong>Diagram</strong>
+      <span class="oa-spacer"></span>
+      <button type="button" id="zoom-out" class="oa-btn--icon" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-fit">Fit</button>
+      <button type="button" id="zoom-in" class="oa-btn--icon" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-close" class="oa-btn--primary">Close</button>
+    </div>
+    <div class="zoom-body" id="zoom-body"></div>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

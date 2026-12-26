@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="board" aria-label="Whiteboard"></div>
+
+  <div id="oa-wb-hud" class="oa-wb-hud">
+    <span id="oa-wb-status" class="oa-pill oa-pill--accent oa-wb-pill">Loading…</span>
+  </div>
+
+  <div id="oa-wb-error" class="oa-wb-error" role="alert" hidden></div>
+
+  <script type="module" src="/board.js"></script>
+</body>
+</html>

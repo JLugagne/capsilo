@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="oa-page oa-page--wide">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">API reference</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="sub">Loading…</p>
+      </div>
+      <div class="oa-row" id="head-actions"></div>
+    </header>
+    <section id="editor" class="oa-card oa-stack api-editor" hidden>
+      <div class="oa-field">
+        <label for="spec">OpenAPI document (JSON)</label>
+        <textarea id="spec" rows="14" spellcheck="false" class="oa-mono"></textarea>
+        <span class="oa-hint">Paste an OpenAPI 3.x document as JSON (convert YAML first). Only local <code>#/components/...</code> references are resolved.</span>
+        <span class="oa-error" id="msg" role="alert"></span>
+      </div>
+      <div class="oa-field">
+        <label for="file">Or load a JSON file</label>
+        <input id="file" type="file" accept=".json,application/json" />
+      </div>
+      <div class="oa-row oa-row--end">
+        <button id="cancel" type="button">Cancel</button>
+        <button id="save" class="oa-btn--primary" type="button">Save spec</button>
+      </div>
+    </section>
+    <div id="notice" class="oa-stack"></div>
+    <div class="api-layout">
+      <nav id="nav" class="api-nav" aria-label="Operations"></nav>
+      <section id="doc" class="oa-stack"></section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

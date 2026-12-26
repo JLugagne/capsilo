@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css" />
+</head>
+<body>
+  <main class="oa-page">
+    <header class="oa-header">
+      <div class="oa-header__titles">
+        <span class="oa-eyebrow">Design system</span>
+        <h1>{{title}}</h1>
+        <p class="oa-subtitle" id="who">Loading…</p>
+      </div>
+      <div class="oa-row">
+        <span class="oa-pill oa-read-only" data-testid="read-pill">Read only</span>
+        <button class="oa-btn--ghost">Ghost</button>
+        <button>Secondary</button>
+        <button class="oa-btn--primary oa-write-only" data-testid="write-only">Primary</button>
+      </div>
+    </header>
+
+    <section class="oa-grid" style="--oa-grid-min: 200px">
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Revenue</span><span class="oa-stat__value">€48.2K</span><span class="oa-stat__delta" style="color: var(--oa-ok)">+12% vs last month</span></div>
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Active users</span><span class="oa-stat__value">1,284</span><span class="oa-stat__delta oa-muted">stable</span></div>
+      <div class="oa-card oa-stat"><span class="oa-stat__label">Churn</span><span class="oa-stat__value">2.1%</span><span class="oa-stat__delta" style="color: var(--oa-danger)">+0.4 pts</span></div>
+    </section>
+
+    <div class="oa-split">
+      <div class="oa-card oa-stack">
+        <h3>Form controls</h3>
+        <div class="oa-field"><label for="f1">Title</label><input id="f1" placeholder="Short and descriptive" /><span class="oa-hint">Shown on every card.</span></div>
+        <div class="oa-field"><label for="f2">Status</label><select id="f2"><option>Proposed</option><option>Accepted</option></select></div>
+        <div class="oa-field"><label for="f3">Notes</label><textarea id="f3" placeholder="Context, decision, consequences"></textarea></div>
+        <label class="oa-check"><input type="checkbox" checked /> Notify watchers</label>
+        <label class="oa-check"><input type="radio" name="r" checked /> Option A</label>
+        <input type="range" value="40" aria-label="Weight" />
+        <input type="file" aria-label="Upload" />
+      </div>
+      <div class="oa-stack oa-stack--lg">
+        <div class="oa-row">
+          <div class="oa-tabs" role="tablist"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Activity</button><button role="tab" aria-selected="false">Settings</button></div>
+          <span class="oa-spacer"></span>
+          <span class="oa-badge">Draft</span><span class="oa-badge oa-badge--accent">Proposed</span><span class="oa-badge oa-badge--ok"><span class="oa-dot"></span>Accepted</span><span class="oa-badge oa-badge--warn">At risk</span><span class="oa-badge oa-badge--danger">Blocked</span>
+        </div>
+        <div class="oa-card oa-card--flush">
+          <div class="oa-card__head"><h3>Key results</h3><button class="oa-btn--sm oa-btn--ghost">Edit</button></div>
+          <ul class="oa-list">
+            <li><span class="oa-truncate" style="flex:1">Ship the onboarding redesign</span><div class="oa-progress oa-progress--ok" style="width:120px;--oa-value:80"><span></span></div><span class="oa-num oa-small">80%</span></li>
+            <li><span class="oa-truncate" style="flex:1">Reduce p95 latency under 300 ms</span><div class="oa-progress oa-progress--warn" style="width:120px;--oa-value:45"><span></span></div><span class="oa-num oa-small">45%</span></li>
+            <li><span class="oa-truncate" style="flex:1">Close 40 enterprise deals</span><div class="oa-progress oa-progress--danger" style="width:120px;--oa-value:15"><span></span></div><span class="oa-num oa-small">15%</span></li>
+          </ul>
+        </div>
+        <div class="oa-table-wrap">
+          <table class="oa-table">
+            <thead><tr><th aria-sort="ascending">Region</th><th class="num">Orders</th><th class="num">Revenue</th></tr></thead>
+            <tbody><tr><td>EMEA</td><td class="num">1,204</td><td class="num">€320,400</td></tr><tr><td>Americas</td><td class="num">982</td><td class="num">€281,950</td></tr></tbody>
+          </table>
+        </div>
+        <div class="oa-callout"><strong>Tip</strong><span>Press <kbd>N</kbd> to add a note, <kbd>Esc</kbd> to cancel.</span></div>
+        <pre><code>const me = await user();
+if (canWrite(me)) render();</code></pre>
+      </div>
+    </div>
+
+    <div class="oa-empty">
+      <div class="oa-empty__icon">✦</div>
+      <h3>No decisions yet</h3>
+      <p>Record the first architecture decision so the team can find why things are the way they are.</p>
+      <button class="oa-btn--primary">New decision</button>
+    </div>
+
+    <div class="oa-row">
+      <button id="ask" class="oa-btn--danger" data-testid="ask">Delete…</button>
+      <button id="toast" data-testid="toast">Toast</button>
+      <output id="answer" data-testid="answer"></output>
+      <span class="oa-spinner"></span>
+      <div class="oa-skeleton" style="width:160px"></div>
+    </div>
+  </main>
+  <script type="module" src="/kit.js"></script>
+</body>
+</html>

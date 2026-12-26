@@ -1,0 +1,181 @@
+{
+  "libs": [
+    {
+      "name": "preact",
+      "version": "11.3.0",
+      "license": "MIT",
+      "dir": "preact@11.3.0",
+      "imports": {
+        "preact": "preact@11.3.0/preact.mjs",
+        "preact/hooks": "preact@11.3.0/hooks.mjs",
+        "preact/compat": "preact@11.3.0/compat.mjs",
+        "preact/jsx-runtime": "preact@11.3.0/jsx-runtime.mjs",
+        "react": "preact@11.3.0/compat.mjs",
+        "react-dom": "preact@11.3.0/compat.mjs",
+        "react-dom/client": "preact@11.3.0/client.mjs",
+        "react/jsx-runtime": "preact@11.3.0/jsx-runtime.mjs"
+      }
+    },
+    {
+      "name": "htm",
+      "version": "3.1.1",
+      "license": "Apache-2.0",
+      "dir": "htm@3.1.1",
+      "imports": {
+        "htm": "htm@3.1.1/htm.mjs",
+        "htm/preact": "htm@3.1.1/preact.mjs"
+      }
+    },
+    {
+      "name": "d3",
+      "version": "7.9.2",
+      "license": "ISC",
+      "dir": "d3@7.9.2",
+      "imports": {
+        "d3": "d3@7.9.2/d3.mjs"
+      }
+    },
+    {
+      "name": "plot",
+      "version": "0.6.19",
+      "license": "ISC",
+      "dir": "plot@0.6.19",
+      "imports": {
+        "@observablehq/plot": "plot@0.6.19/plot.mjs"
+      }
+    },
+    {
+      "name": "marked",
+      "version": "18.4.2",
+      "license": "MIT",
+      "dir": "marked@18.4.2",
+      "imports": {
+        "marked": "marked@18.4.2/marked.mjs"
+      }
+    },
+    {
+      "name": "dompurify",
+      "version": "3.5.1",
+      "license": "(MPL-2.0 OR Apache-2.0)",
+      "dir": "dompurify@3.5.1",
+      "imports": {
+        "dompurify": "dompurify@3.5.1/purify.mjs"
+      }
+    },
+    {
+      "name": "papaparse",
+      "version": "5.7.2",
+      "license": "MIT",
+      "dir": "papaparse@5.7.2",
+      "imports": {
+        "papaparse": "papaparse@5.7.2/papaparse.mjs"
+      }
+    },
+    {
+      "name": "lucide",
+      "version": "1.94.0",
+      "license": "ISC",
+      "dir": "lucide@1.94.0",
+      "imports": {
+        "lucide": "lucide@1.94.0/lucide.mjs"
+      }
+    },
+    {
+      "name": "three",
+      "version": "0.187.0",
+      "license": "MIT",
+      "dir": "three@0.187.0",
+      "imports": {
+        "three": "three@0.187.0/three.module.js",
+        "three/addons/OrbitControls.js": "three@0.187.0/addons/OrbitControls.js",
+        "three/addons/GLTFLoader.js": "three@0.187.0/addons/GLTFLoader.js"
+      }
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "license": "BSD-2-Clause",
+      "dir": "leaflet@1.9.4",
+      "imports": {
+        "leaflet": "leaflet@1.9.4/leaflet.esm.js"
+      }
+    },
+    {
+      "name": "pdfjs",
+      "version": "6.5.438",
+      "license": "Apache-2.0",
+      "dir": "pdfjs@6.5.438",
+      "imports": {
+        "pdfjs-dist": "pdfjs@6.5.438/pdf.min.mjs"
+      }
+    },
+    {
+      "name": "sql.js",
+      "version": "1.17.0",
+      "license": "MIT",
+      "dir": "sql.js@1.17.0",
+      "imports": {}
+    },
+    {
+      "name": "shiki",
+      "version": "4.6.1",
+      "license": "MIT",
+      "dir": "shiki@4.6.1",
+      "imports": {
+        "shiki": "shiki@4.6.1/shiki.mjs"
+      }
+    },
+    {
+      "name": "apache-arrow",
+      "version": "17.0.0",
+      "license": "Apache-2.0",
+      "dir": "apache-arrow@17.0.0",
+      "imports": {
+        "apache-arrow": "apache-arrow@17.0.0/arrow.mjs"
+      }
+    },
+    {
+      "name": "excalidraw",
+      "version": "0.18.1",
+      "license": "MIT",
+      "dir": "excalidraw@0.18.1",
+      "imports": {}
+    },
+    {
+      "name": "html2canvas-pro",
+      "version": "2.6.8",
+      "license": "MIT",
+      "dir": "html2canvas-pro@2.6.8",
+      "imports": {
+        "html2canvas-pro": "html2canvas-pro@2.6.8/html2canvas-pro.mjs"
+      }
+    },
+    {
+      "name": "jspdf",
+      "version": "4.2.1",
+      "license": "MIT",
+      "dir": "jspdf@4.2.1",
+      "imports": {
+        "jspdf": "jspdf@4.2.1/jspdf.mjs"
+      }
+    },
+    {
+      "name": "pptxgenjs",
+      "version": "4.0.1",
+      "license": "MIT",
+      "dir": "pptxgenjs@4.0.1",
+      "imports": {
+        "pptxgenjs": "pptxgenjs@4.0.1/pptxgen.mjs"
+      }
+    },
+    {
+      "name": "oa-ui",
+      "version": "1.0.1",
+      "license": "first-party",
+      "dir": "oa-ui@1.0.1",
+      "imports": {
+        "oa-ui": "oa-ui@1.0.1/oa-ui.mjs"
+      }
+    }
+  ]
+}

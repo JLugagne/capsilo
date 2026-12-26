@@ -1,0 +1,89 @@
+# go-arch-lint v3 template. Duplicate the "<ctx>" blocks once per bounded
+# context (replace <ctx> by the context name). Bridge entries only exist when
+# <ctx> consumes another context <other>.
+version: 3
+workdir: .
+allow:
+  depOnAnyVendor: true
+  deepScan: false
+  ignoreNotFoundComponents: true
+
+excludeFiles:
+  - "^.*_test\\.go$"
+
+components:
+  <ctx>_domain:
+    in: "internal/<ctx>/domain/**"
+  <ctx>_app:
+    in: "internal/<ctx>/app/**"
+  <ctx>_inbound:
+    in: "internal/<ctx>/inbound/**"
+  <ctx>_outbound:
+    in: "internal/<ctx>/outbound/**"
+  <ctx>_config:
+    in: "internal/<ctx>/config/**"
+  <ctx>_bridge:
+    in: "internal/<ctx>/bridge/**"
+  <ctx>_jobs:
+    in: "internal/<ctx>/<tech>jobs/**"
+  <ctx>_composition:
+    in: "internal/<ctx>"
+  shared_pkg:
+    in: "internal/pkg/**"
+  cmd:
+    in: "cmd/**"
+  entrypoint:
+    in: "."
+  public_pkg:
+    in: "pkg/**"
+
+deps:
+  <ctx>_domain:
+    mayDependOn:
+      - <ctx>_domain
+  <ctx>_app:
+    mayDependOn:
+      - <ctx>_domain
+      - shared_pkg
+  <ctx>_inbound:
+    mayDependOn:
+      - <ctx>_domain
+      - <ctx>_inbound
+      - shared_pkg
+      - public_pkg
+  <ctx>_outbound:
+    mayDependOn:
+      - <ctx>_domain
+      - <ctx>_outbound
+  <ctx>_config:
+    mayDependOn:
+      - <ctx>_domain
+  <ctx>_bridge:
+    mayDependOn:
+      - <ctx>_domain
+      - <other>_domain
+  <ctx>_jobs:
+    mayDependOn:
+      - <ctx>_domain
+  <ctx>_composition:
+    mayDependOn:
+      - <ctx>_domain
+      - <ctx>_app
+      - <ctx>_inbound
+      - <ctx>_outbound
+      - <ctx>_config
+      - <ctx>_bridge
+      - <ctx>_jobs
+      - <other>_domain
+      - shared_pkg
+      - public_pkg
+  shared_pkg:
+    mayDependOn:
+      - shared_pkg
+  entrypoint:
+    mayDependOn:
+      - cmd
+  cmd:
+    mayDependOn:
+      - <ctx>_composition
+      - shared_pkg
