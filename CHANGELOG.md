@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Dependabot cooldown & auto-merge** (`.github/dependabot.yml`, `.github/workflows/dependabot-auto-merge.yml`): 3-day cooldown (`cooldown.default-days: 3`) on routine version updates across Go modules, web/e2e/templates-preview/cdnlibs npm workspaces, GitHub Actions, and Docker, with immediate (0-day) CVE/security updates, Conventional Commit messages, and automatic squash auto-merge once required CI checks pass (holding non-security major bumps and `tools/cdnlibs` for manual review).
+- **Auto-tag workflow** (`.github/workflows/auto-tag.yml`): after a green `CI & Publish GHCR` run on `main`, derives the next semantic version from conventional commits since the last `v*` tag, pushes the tag, creates a GitHub Release with generated notes, and dispatches the release pipeline for it.
+
+### Changed
+- Dependency refresh: Go toolchain `1.27.5`, `pgx/v5` `5.14.1`, SPA dependencies (including `@fontsource-variable/geist` 6, Vite 8.4.6, Lucide React 1.96), and embedded CDN libraries — notably **Apache Arrow 17.0.0 → 21.2.0**, plus DOMPurify 3.5.2, html2canvas-pro 2.7.0, Lucide 1.96.0, marked 18.4.4, Shiki 4.8.2 and Three.js 0.188.0. Embedded CDN bundles, `Dockerfile` `ARROW_VERSION`, docs and third-party notices were regenerated/updated accordingly.
+- PostgreSQL runtime and test containers bumped from `18-alpine` to `19-alpine` across Compose, k3s, docs and integration tests.
+- CI actions updated to `golangci-lint-action` v10.0.0 (linter v2.16.0) and `setup-qemu-action` v4.4.0.
+
+### Security
+- `tools/cdnlibs` npm overrides pin patched transitive packages (`nanoid`, `lodash-es`, `image-size`, `katex`) so `npm audit` reports zero vulnerabilities.
+
+### Fixed
+- Aligned the Go API containment test with the renderer's fail-closed tab-token rule: a token bound to another artefact is rejected with `401` even on public artefacts, while anonymous access without a token still works.
+
 ## [1.0.0] - 2026-12-26
 
 Initial release of **Capsilo** under **GNU AGPL-3.0** (formerly developed as Open-Artefacts), establishing the v1.0 SemVer compatibility contract (`docs/operations.md`).

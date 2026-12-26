@@ -1,6 +1,6 @@
 # Production Docker Compose Deployment
 
-Deploy Capsilo on a single Linux host with Docker Compose, automatic wildcard TLS via **Caddy** (DNS-01 ACME), internal-only PostgreSQL 18, and the full least-privilege split between `backend` and `frontend`.
+Deploy Capsilo on a single Linux host with Docker Compose, automatic wildcard TLS via **Caddy** (DNS-01 ACME), internal-only PostgreSQL 19, and the full least-privilege split between `backend` and `frontend`.
 
 For Kubernetes / k3s deployments, see [deployment-k3s.md](deployment-k3s.md). For backups, upgrades, master key rotation, and `/metrics` scraping, see [operations.md](operations.md).
 
@@ -10,7 +10,7 @@ For Kubernetes / k3s deployments, see [deployment-k3s.md](deployment-k3s.md). Fo
 
 | Service | Command / Image | Network | Purpose |
 |---|---|---|---|
-| `postgres` | `postgres:18-alpine` | `db_net` (internal only) | Primary database + isolated `art_<id>` DocumentDB schemas |
+| `postgres` | `postgres:19-alpine` | `db_net` (internal only) | Primary database + isolated `art_<id>` DocumentDB schemas |
 | `migrate` | `migrate --frontend-role=capsilo_renderer` | `db_net` | One-shot migrations & least-privilege role provisioning (no master key, no OIDC secret) |
 | `backend` | `serve-backend` (`:8081`, metrics `:9090`) | `edge_net`, `db_net` | Control-plane API, SSO/SAML, OAuth 2.1, DocDB admin, `/mcp` |
 | `frontend` | `serve-frontend` (`:8080`, metrics `:9090`) | `edge_net`, `db_net` | Least-privilege renderer, SPA, `/_r/*`, artefact & CDN hosts |

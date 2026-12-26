@@ -22,7 +22,7 @@ var (
 func getSharedPostgres(t *testing.T) string {
 	t.Helper()
 	sharedPGOnce.Do(func() {
-		sharedPG, sharedPGErr = tcpostgres.Run(context.Background(), "postgres:18-alpine",
+		sharedPG, sharedPGErr = tcpostgres.Run(context.Background(), "postgres:19-alpine",
 			tcpostgres.WithDatabase("postgres"),
 			tcpostgres.WithUsername("postgres"),
 			tcpostgres.WithPassword("postgres"),

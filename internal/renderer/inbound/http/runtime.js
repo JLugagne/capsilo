@@ -1199,7 +1199,7 @@
   //     any other page is cut into A4 portrait pages. .oa-no-print elements are blanked (the
   //     layout is kept), data-oa-export-ignore elements and the platform overlays left out.
   const EXPORT_LIBS = Object.freeze({
-    html2canvas: 'html2canvas-pro@2.6.8/html2canvas-pro.mjs',
+    html2canvas: 'html2canvas-pro@2.7.0/html2canvas-pro.mjs',
     jspdf: 'jspdf@4.2.1/jspdf.mjs',
     pptx: 'pptxgenjs@4.0.1/pptxgen.mjs',
   });

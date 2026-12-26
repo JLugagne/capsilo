@@ -32,7 +32,7 @@ func startDocDB(t *testing.T) (*docdb.Module, string, *pgxpool.Pool) {
 		t.Skip("skipping postgres integration test in -short mode")
 	}
 	ctx := context.Background()
-	pgContainer, err := tcpostgres.Run(ctx, "postgres:18-alpine",
+	pgContainer, err := tcpostgres.Run(ctx, "postgres:19-alpine",
 		tcpostgres.WithDatabase("docdb_policy_test"),
 		tcpostgres.WithUsername("postgres"),
 		tcpostgres.WithPassword("postgres"),

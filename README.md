@@ -37,9 +37,9 @@ Stop locking dashboards, RFCs, slide decks, whiteboards, and prototypes inside a
 - **Zero vendor lock-in (MCP-first)** — authenticated `/mcp` server (**65 tools**) + bundled `capsilo-mcp` skill; create an artefact with one agent, iterate on it with another, or edit it yourself.
 - **True cross-site origin sandboxing** — every artefact runs on its own `<uuid>.<artefact domain>` origin on a separate registrable domain from the app, proven by immutable Playwright E2E security tests.
 - **No build step required** — publish HTML/JS/CSS or `.tsx`/`.jsx`/`.ts` (bundled in-memory with esbuild, no Node runtime) and edit live in the embedded React/CodeMirror studio.
-- **Isolated PostgreSQL 18 DocumentDB & visitor files** — per-artefact schema/role isolation, collection access policies, sniffed file uploads, and shared size quotas.
+- **Isolated PostgreSQL 19 DocumentDB & visitor files** — per-artefact schema/role isolation, collection access policies, sniffed file uploads, and shared size quotas.
 - **Ready for real teams & homelabs** — OIDC (Pocket ID, Keycloak, Authentik, Zitadel, Authelia, Entra ID, Okta, Dex) & SAML 2.0, anti-IDOR sharing, password-protected links, and cross-browser PDF/PPTX export.
-- **Single self-hosted binary** — Go 1.27 + embedded React SPA + PostgreSQL 18, multi-arch (`amd64` / `arm64`), licensed under **GNU AGPL-3.0**.
+- **Single self-hosted binary** — Go 1.27 + embedded React SPA + PostgreSQL 19, multi-arch (`amd64` / `arm64`), licensed under **GNU AGPL-3.0**.
 
 ## 25 Offline Starter Templates
 
@@ -82,7 +82,7 @@ flowchart LR
 
     Edge -->|"/api, /auth, /oauth, /mcp"| Backend["backend pod (serve-backend)"]
     Edge -->|"SPA, /_r/*, *.artefact, cdn.*"| Frontend["frontend pod (serve-frontend, least-privilege PG)"]
-    Backend --> PG[("PostgreSQL 18 (public + art_* schemas)")]
+    Backend --> PG[("PostgreSQL 19 (public + art_* schemas)")]
     Frontend --> PG
     SPA --- Frame
     Frame ---|"private MessageChannel"| Shell
@@ -91,7 +91,7 @@ flowchart LR
 
 - **Cross-site isolation**: no app cookies, no parent DOM, and no `/api/v1/*` access from inside any artefact.
 - **Least-privilege split**: `serve-frontend` connects as `capsilo_renderer` (zero access to sessions, PATs, OAuth tokens, shares, or DDL), while `serve-backend` owns the control plane and `/mcp`.
-- **Single database**: PostgreSQL 18 stores app state, deduplicated blobs, visitor files, and isolated `art_<id>` DocumentDB schemas.
+- **Single database**: PostgreSQL 19 stores app state, deduplicated blobs, visitor files, and isolated `art_<id>` DocumentDB schemas.
 
 ## Documentation
 

@@ -1,38 +1,119 @@
+# Dependabot version updates wait 3 days after release (`cooldown.default-days: 3`).
+# Dependabot security updates (CVE fixes) automatically bypass cooldown (0 days)
+# and open dedicated PRs immediately (groups default to `applies-to: version-updates`).
 version: 2
 updates:
   - package-ecosystem: gomod
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
-      go-deps: { patterns: ["*"] }
+      go-deps:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /web
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
-      web-deps: { patterns: ["*"] }
+      web-deps:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /tests/e2e-playwright
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
-      e2e-deps: { patterns: ["*"] }
+      e2e-deps:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /tests/templates-preview
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
-      templates-preview-deps: { patterns: ["*"] }
+      templates-preview-deps:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # Note: tools/cdnlibs PRs are excluded from auto-merge because updating packages
+  # here requires rebuilding and committing internal/pkg/cdnlibs/libs/.
   - package-ecosystem: npm
     directory: /tools/cdnlibs
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
-      cdnlibs-deps: { patterns: ["*"] }
+      cdnlibs-deps:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns: ["*"]
+
   - package-ecosystem: docker
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
+
   - package-ecosystem: docker-compose
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: chore
+      include: scope
   # Note: Dependabot does not support raw Kubernetes YAML manifests (deploy/k3s/*.yaml);
   # bump deploy/k3s/kustomization.yaml images[].newTag and postgres.yaml tags on releases.

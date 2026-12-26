@@ -1,0 +1,91 @@
+name: Auto tag
+
+# After a green CI & Publish GHCR run on main, create the next semantic version tag
+# from conventional commits since the previous tag, then dispatch the release pipeline
+# for that tag so the semver GHCR image tags are published too.
+on:
+  workflow_run:
+    workflows: ["CI & Publish GHCR"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Compute and push next semantic tag
+        id: tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force origin
+
+          last="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1 || true)"
+          if [ -z "$last" ]; then
+            last="v0.0.0"
+          fi
+          if [ "$(git rev-list --count "$last"..HEAD)" -eq 0 ]; then
+            echo "No new commits since $last; nothing to tag."
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          log="$(git log --format=%s%n%b "$last"..HEAD)"
+          if grep -qE 'BREAKING[ -]CHANGE|^[A-Za-z]+(\([^)]*\))?!:' <<< "$log"; then
+            kind="major"
+          elif grep -qE '^feat(\([^)]*\))?:' <<< "$log"; then
+            kind="minor"
+          else
+            kind="patch"
+          fi
+
+          base="${last#v}"
+          IFS=. read -r major minor patch <<< "$base"
+          case "$kind" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+          esac
+          next="v${major}.${minor}.${patch}"
+          if git rev-parse -q --verify "refs/tags/$next" >/dev/null; then
+            echo "Tag $next already exists; nothing to do."
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$next" -m "Release $next"
+          git push origin "refs/tags/$next"
+          echo "Created and pushed $next ($kind bump from $last)."
+          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release and dispatch release pipeline
+        if: steps.tag.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --title "$TAG" --generate-notes
+          gh workflow run ci-and-release.yml --ref "$TAG"

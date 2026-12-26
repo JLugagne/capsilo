@@ -29,7 +29,7 @@ func startExamplesPostgres(t *testing.T) *pgxpool.Pool {
 		t.Skip("skipping postgres integration test in -short mode")
 	}
 	ctx := context.Background()
-	container, err := tcpostgres.Run(ctx, "postgres:18-alpine",
+	container, err := tcpostgres.Run(ctx, "postgres:19-alpine",
 		tcpostgres.WithDatabase("artefacts_examples_test"),
 		tcpostgres.WithUsername("postgres"),
 		tcpostgres.WithPassword("postgres"),

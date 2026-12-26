@@ -31,7 +31,7 @@ RUN apk add --no-cache curl jq tar bzip2
 ARG DUCKDB_WASM_VERSION=1.32.0
 ARG DUCKDB_WASM_SHA256=13c29d80888b795cb493b281685d3d3e1738db2fad50d419e2884c6585789722
 # Must match the apache-arrow version embedded in the binary (tools/cdnlibs/package.json).
-ARG ARROW_VERSION=17.0.0
+ARG ARROW_VERSION=21.2.0
 ARG PYODIDE_VERSION=314.0.8
 ARG PYODIDE_CORE_SHA256=ff3e5f9d9bc8e98ff30b99515535fc24d375994f47a978c61975d653e162ca37
 ARG PYODIDE_PACKAGES="numpy pandas matplotlib"

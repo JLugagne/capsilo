@@ -1,0 +1,88 @@
+name: Dependabot auto-merge
+
+# Automatically approves and enables GitHub auto-merge (squash) on Dependabot PRs
+# once all required CI checks pass:
+# - Routine minor, patch, and non-semver (digest/action) updates
+# - Dependabot security / CVE fix PRs (including major bumps)
+#
+# Held for manual review:
+# - Non-security major version bumps (e.g. PostgreSQL / major framework upgrades)
+# - /tools/cdnlibs PRs (require running `npm run build` to refresh committed bundles)
+#
+# Prerequisites in GitHub repository settings:
+# 1. Settings -> General -> Pull Requests -> Allow auto-merge
+# 2. Branch protection / ruleset on `main` requiring CI checks (`verify`, `vulncheck`,
+#    `templates-preview`, `postgres-integration`, `security-invariants`)
+# 3. Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull
+#    requests (only needed if branch rules require an approving review)
+# 4. Settings -> Code security -> Dependabot alerts & Dependabot security updates
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Decide auto-merge eligibility
+        id: decide
+        shell: bash
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          DIRECTORY: ${{ steps.metadata.outputs.directory }}
+          DEP_GROUP: ${{ steps.metadata.outputs.dependency-group }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+
+          # tools/cdnlibs requires regenerating committed bundles in internal/pkg/cdnlibs/libs/.
+          if [ "$DIRECTORY" = "/tools/cdnlibs" ] || [ "$DEP_GROUP" = "cdnlibs-deps" ]; then
+            echo "Skipping auto-merge for tools/cdnlibs (embedded bundles must be rebuilt manually)."
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Inspect only Dependabot's header (before upstream <details>/release notes) so
+          # upstream changelogs mentioning past CVEs cannot trigger a false positive.
+          header="$(sed '/<details>/,$d' <<< "$PR_BODY")"
+
+          is_security=false
+          if [[ "$UPDATE_TYPE" == security-update:* ]] || \
+             [[ ",$PR_LABELS," == *",security,"* ]] || \
+             grep -qiF 'This update includes a security fix' <<< "$header"; then
+            is_security=true
+          fi
+
+          # Auto-merge all security fixes and all non-major updates (patch, minor, digest/pin).
+          if [ "$is_security" = "true" ] || [ "$UPDATE_TYPE" != "version-update:semver-major" ]; then
+            echo "Eligible for auto-merge (update-type='${UPDATE_TYPE:-none}', security=$is_security)."
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Holding non-security major update for manual review (update-type='$UPDATE_TYPE')."
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Approve and enable auto-merge
+        if: steps.decide.outputs.eligible == 'true'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Best-effort approve (succeeds when "Allow GitHub Actions to create and approve
+          # pull requests" is enabled; harmless if branch rules do not require reviews).
+          gh pr review --approve "$PR_URL" || true
+          gh pr merge --auto --squash "$PR_URL"

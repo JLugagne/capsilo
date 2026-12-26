@@ -198,9 +198,18 @@ func TestXSSContainmentE2E(t *testing.T) {
 		assert.Equal(t, http.StatusUnauthorized, resp.StatusCode, string(raw))
 		resp, raw = doJSON(t, &http.Client{}, http.MethodGet, env.frontendURL+"/_r/"+private+"/_db/collections/notes/documents", nil, authed)
 		assert.Equal(t, http.StatusUnauthorized, resp.StatusCode, string(raw))
+		// A tab token is bound to its own artefact: presenting it elsewhere must be rejected
+		// (never silently treated as authenticated) even when the target artefact is public.
 		resp, raw = doJSON(t, &http.Client{}, http.MethodGet, env.frontendURL+"/_r/"+victim+"/_auth/me", nil, authed)
-		require.Equal(t, http.StatusOK, resp.StatusCode, string(raw))
+		require.Equal(t, http.StatusUnauthorized, resp.StatusCode, string(raw))
 		assert.NotContains(t, string(raw), "alice@corp.io", "another artefact never sees the hostile tab's identity")
+		assert.NotContains(t, string(raw), `"authenticated":true`)
+
+		// Without a token, the public link of the victim still works anonymously.
+		resp, raw = doJSON(t, &http.Client{}, http.MethodGet, env.frontendURL+"/_r/"+victim+"/_auth/me", nil,
+			map[string]string{"Host": e2eAppHost, "Origin": "http://" + e2eAppHost})
+		require.Equal(t, http.StatusOK, resp.StatusCode, string(raw))
+		assert.NotContains(t, string(raw), "alice@corp.io", "anonymous access never sees the hostile tab's identity")
 		assert.Contains(t, string(raw), `"authenticated":false`)
 
 		resp, raw = doJSON(t, alice, http.MethodPost, api+"/artefacts/"+hostile+"/render-ticket", nil, nil)

@@ -50,9 +50,9 @@ jobs:
           go test -race -short -count=1 ./...
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
-          version: v2.15.0
+          version: v2.16.0
 
       - name: Architecture lint (go-arch-lint)
         run: |
@@ -145,7 +145,7 @@ jobs:
   # Docker Compose stack before every merge (AGENTS.md) and here only on manual dispatch.
   e2e-playwright:
     needs: verify
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref_type != 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -276,7 +276,7 @@ jobs:
 
   publish-ghcr:
     needs: [verify, vulncheck, templates-preview, postgres-integration, security-invariants]
-    if: always() && github.event_name == 'push' && needs.verify.result == 'success' && needs.vulncheck.result == 'success' && needs.templates-preview.result == 'success' && needs.postgres-integration.result == 'success' && needs.security-invariants.result == 'success'
+    if: always() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag')) && needs.verify.result == 'success' && needs.vulncheck.result == 'success' && needs.templates-preview.result == 'success' && needs.postgres-integration.result == 'success' && needs.security-invariants.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -286,7 +286,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4

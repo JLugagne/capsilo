@@ -22,7 +22,7 @@ func TestDocumentWritesCountTheArtefactVisitorFiles(t *testing.T) {
 		t.Skip("skipping postgres integration test in -short mode")
 	}
 	ctx := context.Background()
-	pgContainer, err := tcpostgres.Run(ctx, "postgres:18-alpine",
+	pgContainer, err := tcpostgres.Run(ctx, "postgres:19-alpine",
 		tcpostgres.WithDatabase("capsilo_test"),
 		tcpostgres.WithUsername("postgres"),
 		tcpostgres.WithPassword("postgres"),

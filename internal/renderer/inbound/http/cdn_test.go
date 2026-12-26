@@ -108,7 +108,7 @@ func TestCDNRefusesEverythingButLibraryReads(t *testing.T) {
 		"/_runtime/artefact.js", "/_runtime/libs/mermaid.min.js", "/api/v1/me", "/mcp", "/auth/login", "/a/" + art,
 		"/libs/preact@11.3.0/../../cdn.go", "/libs/preact@11.3.0/%2e%2e/htm@3.1.1/htm.mjs", "/libs/preact@11.3.0/.hidden.js",
 		"/libs/preact@11.3.0//preact.mjs", "/libs/preact@11.3.0/missing.mjs", "/libs/preact@11.3.0", "/libs/preact@11.3.0/",
-		"/libs/three@0.187.0/addons", "/libs/preact@11.3.0/preact.mjs.map", "/libs/../handler.go",
+		"/libs/three@0.188.0/addons", "/libs/preact@11.3.0/preact.mjs.map", "/libs/../handler.go",
 	} {
 		rec := do(h, http.MethodGet, cdnHost+p, "", nil)
 		assert.Equal(t, http.StatusNotFound, rec.Code, p)

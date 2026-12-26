@@ -9,7 +9,7 @@
 | Adapter integration | `internal/<c>/outbound/<tech>/*_test.go` | | testcontainers (object storage, broker, ...) | real backend behaviour; `t.Skip` when Docker is missing or `testing.Short()` |
 | Inbound HTTP | `internal/<c>/inbound/http/*_test.go` | | `httptest` + mock App | request parsing, status mapping |
 | Config | `internal/<c>/config/config_test.go` | | koanf `confmap` | defaults and validation |
-| E2E API | `tests/e2e-api/<c>_test.go` | `e2eapi_test` | real Postgres via testcontainers (`postgres:18-alpine`), fakes injected through `<c>.Deps` overrides (external APIs, storage) | full stack through HTTP: composition root, migrations (run twice = idempotent), adapters, error codes |
+| E2E API | `tests/e2e-api/<c>_test.go` | `e2eapi_test` | real Postgres via testcontainers (`postgres:19-alpine`), fakes injected through `<c>.Deps` overrides (external APIs, storage) | full stack through HTTP: composition root, migrations (run twice = idempotent), adapters, error codes |
 
 Rules
 - Mocks are function-field structs; set only the funcs the test expects to be called — any other call panics, which is the assertion that it did not happen.

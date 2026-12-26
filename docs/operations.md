@@ -27,7 +27,7 @@ Within any **`v1.x`** series, the following interfaces are **stable**:
 
 ## 2. Backup & Restore
 
-Capsilo stores **all** durable state inside PostgreSQL 18:
+Capsilo stores **all** durable state inside PostgreSQL 19:
 - Application data, versions, deduplicated blobs (`artefacts_blobs`), and visitor files (`artefacts_visitor_files` as `BYTEA`) in schema `public`.
 - Per-artefact DocumentDB data in dynamically provisioned `art_<uuid_hex>` schemas.
 - Database roles: `capsilo_renderer` (frontend least-privilege role) and one `art_rw_<uuid_hex>` role per DocumentDB-enabled artefact.
@@ -66,7 +66,7 @@ For Kubernetes / k3s, run the same `pg_dumpall --roles-only` and `pg_dump -Fc` c
    ```bash
    docker compose -f docker-compose.prod.yml stop backend frontend
    ```
-2. **Restore roles** on the target PostgreSQL 18 instance (ignoring errors for an already-existing bootstrap superuser role if restoring into a fresh cluster):
+2. **Restore roles** on the target PostgreSQL 19 instance (ignoring errors for an already-existing bootstrap superuser role if restoring into a fresh cluster):
    ```bash
    psql "$ADMIN_PG_URL" -v ON_ERROR_STOP=0 -f "$BACKUP_DIR/roles.sql"
    ```
@@ -76,7 +76,7 @@ For Kubernetes / k3s, run the same `pg_dumpall --roles-only` and `pg_dump -Fc` c
    createdb "$TARGET_DB"
    pg_restore --no-owner --role=capsilo_admin -d "$ADMIN_PG_URL" "$BACKUP_DIR/capsilo.dump"
    ```
-   *(If you restore into an instance with identical role names and ownership, you can omit `--no-owner` to preserve exact `art_rw_<id>` schema ownership automatically. Ensure the `unaccent` extension is available — it is a trusted extension bundled with official and CloudNativePG PostgreSQL 18 images.)*
+   *(If you restore into an instance with identical role names and ownership, you can omit `--no-owner` to preserve exact `art_rw_<id>` schema ownership automatically. Ensure the `unaccent` extension is available — it is a trusted extension bundled with official and CloudNativePG PostgreSQL 19 images.)*
 4. **Re-run migrations and reconcile `capsilo_renderer` grants**:
    ```bash
    docker compose -f docker-compose.prod.yml run --rm migrate

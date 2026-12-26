@@ -43,7 +43,7 @@ See [web/package.json](web/package.json) for runtime dependencies (React, CodeMi
 
 Each versioned directory under `internal/pkg/cdnlibs/libs/` includes its upstream `LICENSE.txt` (and any `NOTICE.txt` / `THIRD_PARTY_LICENSES.txt`):
 
-- **Apache Arrow** (`apache-arrow@17.0.0`) — Apache-2.0 (see `LICENSE.txt` and `NOTICE.txt`)
+- **Apache Arrow** (`apache-arrow@21.2.0`) — Apache-2.0 (see `LICENSE.txt` and `NOTICE.txt`)
 - **D3** (`d3`), **Observable Plot** (`plot`), **Lucide** (`lucide`) — ISC / BSD-3-Clause
 - **DOMPurify** (`dompurify`) — dual `(MPL-2.0 OR Apache-2.0)` (distributed under Apache-2.0)
 - **Excalidraw** (`excalidraw@0.18.1`) — MIT License; see `excalidraw@0.18.1/THIRD_PARTY_NOTICES.md` and `FONT_LICENSES.md` for bundled fonts (7 × SIL OFL 1.1, ComicShanns MIT, Liberation GPL-2.0 with font-embedding exception)

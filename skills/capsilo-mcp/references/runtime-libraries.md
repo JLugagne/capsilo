@@ -20,17 +20,17 @@ Every instance serves a set of pinned, self-hosted libraries from one shared ori
 | htm 3.1.1 | `htm`, `htm/preact` | `htm@3.1.1/htm.mjs`, `htm@3.1.1/preact.mjs` | Apache-2.0 |
 | D3 7.9.2 | `d3` | `d3@7.9.2/d3.mjs` | ISC |
 | Observable Plot 0.6.19 | `@observablehq/plot` | `plot@0.6.19/plot.mjs` (uses the D3 above) | ISC |
-| marked 18.4.2 | `marked` | `marked@18.4.2/marked.mjs` | MIT |
-| DOMPurify 3.5.1 | `dompurify` | `dompurify@3.5.1/purify.mjs` | MPL-2.0 or Apache-2.0 |
+| marked 18.4.4 | `marked` | `marked@18.4.4/marked.mjs` | MIT |
+| DOMPurify 3.5.2 | `dompurify` | `dompurify@3.5.2/purify.mjs` | MPL-2.0 or Apache-2.0 |
 | PapaParse 5.7.2 | `papaparse` | `papaparse@5.7.2/papaparse.mjs` | MIT |
-| Lucide 1.94.0 | `lucide` | `lucide@1.94.0/lucide.mjs` | ISC |
-| Three.js 0.187.0 | `three`, `three/addons/OrbitControls.js`, `three/addons/GLTFLoader.js` | `three@0.187.0/three.module.js`, `three@0.187.0/addons/*.js` | MIT |
+| Lucide 1.96.0 | `lucide` | `lucide@1.96.0/lucide.mjs` | ISC |
+| Three.js 0.188.0 | `three`, `three/addons/OrbitControls.js`, `three/addons/GLTFLoader.js` | `three@0.188.0/three.module.js`, `three@0.188.0/addons/*.js` | MIT |
 | Leaflet 1.9.4 | `leaflet` | `leaflet@1.9.4/leaflet.esm.js`, `leaflet.js` (global `L`), `leaflet.css`, `images/` | BSD-2-Clause |
 | PDF.js 6.5.438 | `pdfjs-dist` | `pdfjs@6.5.438/pdf.min.mjs`, `pdf.worker.min.mjs`, `standard_fonts/` | Apache-2.0 |
 | sql.js 1.17.0 (SQLite in WASM) | none (classic script) | `sql.js@1.17.0/sql-wasm.js`, `sql-wasm.wasm` | MIT |
-| Shiki 4.6.1 (all languages and themes, loaded lazily) | `shiki` | `shiki@4.6.1/shiki.mjs` | MIT |
-| Apache Arrow 17.0.0 | `apache-arrow` | `apache-arrow@17.0.0/arrow.mjs` | Apache-2.0 |
-| html2canvas-pro 2.6.8 (page capture; used by `__artefact.export`) | `html2canvas-pro` | `html2canvas-pro@2.6.8/html2canvas-pro.mjs` | MIT |
+| Shiki 4.8.2 (all languages and themes, loaded lazily) | `shiki` | `shiki@4.8.2/shiki.mjs` | MIT |
+| Apache Arrow 21.2.0 | `apache-arrow` | `apache-arrow@21.2.0/arrow.mjs` | Apache-2.0 |
+| html2canvas-pro 2.7.0 (page capture; used by `__artefact.export`) | `html2canvas-pro` | `html2canvas-pro@2.7.0/html2canvas-pro.mjs` | MIT |
 | jsPDF 4.2.1 (PDF writer; used by `__artefact.export`; optional canvg, DOMPurify and html2canvas imports removed, so `pdf.html()` and SVG import are not available) | `jspdf` | `jspdf@4.2.1/jspdf.mjs` | MIT |
 | pptxgenjs 4.0.1 (PowerPoint writer; used by `__artefact.export`) | `pptxgenjs` | `pptxgenjs@4.0.1/pptxgen.mjs` | MIT (bundles JSZip, MIT) |
 | oa-ui 1.0.1 (platform UI helpers: theme hook, role gating, confirm dialog, toasts; pairs with `/_runtime/libs/oa-ui@1/oa-ui.css`, see `references/oa-ui.md`) | `oa-ui` | `oa-ui@1.0.1/oa-ui.mjs` | first-party |

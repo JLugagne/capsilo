@@ -21,7 +21,7 @@ func TestExportEnginesShipWithTheirLicences(t *testing.T) {
 		dir, file, spec, licence string
 		bundled                  []string
 	}{
-		{"html2canvas-pro@2.6.8", "html2canvas-pro.mjs", "html2canvas-pro", "MIT", []string{"html2canvas-pro@2.6.8"}},
+		{"html2canvas-pro@2.7.0", "html2canvas-pro.mjs", "html2canvas-pro", "MIT", []string{"html2canvas-pro@2.7.0"}},
 		{"jspdf@4.2.1", "jspdf.mjs", "jspdf", "MIT", []string{"jspdf@4.2.1", "fflate@", "fast-png@"}},
 		{"pptxgenjs@4.0.1", "pptxgen.mjs", "pptxgenjs", "MIT", []string{"pptxgenjs@4.0.1", "jszip@"}},
 	}

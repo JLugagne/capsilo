@@ -15,7 +15,7 @@ For security vulnerabilities, **do not open a public issue or PR** — follow [S
 
 ## Architecture Overview
 
-Capsilo is written in Go **1.27** with an embedded **React** SPA and **PostgreSQL 18**. The backend follows hexagonal DDD (`go-ddd`) with strictly enforced bounded-context boundaries defined in `.go-arch-lint.yml`:
+Capsilo is written in Go **1.27** with an embedded **React** SPA and **PostgreSQL 19**. The backend follows hexagonal DDD (`go-ddd`) with strictly enforced bounded-context boundaries defined in `.go-arch-lint.yml`:
 
 ```
 identity    docdb
@@ -53,7 +53,7 @@ Non-negotiable rule:
 
 - Go **1.27** (`go.mod`)
 - Node.js & npm (for `web/`, `tests/templates-preview/`, and `tests/e2e-playwright/`)
-- Docker & Docker Compose (for PostgreSQL 18 testcontainers and E2E stacks)
+- Docker & Docker Compose (for PostgreSQL 19 testcontainers and E2E stacks)
 - `golangci-lint`, `go-arch-lint`, and `goimports` (for linting and formatting)
 
 ### Running Locally
@@ -87,7 +87,7 @@ make lint
 # 4. Unit tests (-race, no Docker required)
 make test-short
 
-# 5. Full Go test suite (unit + PostgreSQL 18 integration tests via testcontainers)
+# 5. Full Go test suite (unit + PostgreSQL 19 integration tests via testcontainers)
 make test
 
 # 6. Template preview suite (renders built-in starters against a stubbed runtime, no Docker)

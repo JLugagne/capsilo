@@ -291,17 +291,17 @@ The frontend pod serves pinned, self-hosted libraries from one shared origin, `h
 | htm 3.1.1 | `htm`, `htm/preact` | `htm@3.1.1/htm.mjs`, `preact.mjs` |
 | D3 7.9.2 | `d3` | `d3@7.9.2/d3.mjs` |
 | Observable Plot 0.6.19 | `@observablehq/plot` | `plot@0.6.19/plot.mjs` |
-| marked 18.4.2 | `marked` | `marked@18.4.2/marked.mjs` |
-| DOMPurify 3.5.1 | `dompurify` | `dompurify@3.5.1/purify.mjs` |
+| marked 18.4.4 | `marked` | `marked@18.4.4/marked.mjs` |
+| DOMPurify 3.5.2 | `dompurify` | `dompurify@3.5.2/purify.mjs` |
 | PapaParse 5.7.2 | `papaparse` | `papaparse@5.7.2/papaparse.mjs` |
-| Lucide 1.94.0 | `lucide` | `lucide@1.94.0/lucide.mjs` |
-| Three.js 0.187.0 | `three`, `three/addons/OrbitControls.js`, `three/addons/GLTFLoader.js` | `three@0.187.0/three.module.js`, `addons/` |
+| Lucide 1.96.0 | `lucide` | `lucide@1.96.0/lucide.mjs` |
+| Three.js 0.188.0 | `three`, `three/addons/OrbitControls.js`, `three/addons/GLTFLoader.js` | `three@0.188.0/three.module.js`, `addons/` |
 | Leaflet 1.9.4 (no tile proxy: bundle tiles/images in the artefact) | `leaflet` | `leaflet@1.9.4/leaflet.esm.js`, `leaflet.js`, `leaflet.css` |
 | PDF.js 6.5.438 | `pdfjs-dist` | `pdfjs@6.5.438/pdf.min.mjs`, `pdf.worker.min.mjs`, `standard_fonts/` |
 | sql.js 1.17.0 | (classic script) | `sql.js@1.17.0/sql-wasm.js`, `sql-wasm.wasm` |
-| Shiki 4.6.1 | `shiki` | `shiki@4.6.1/shiki.mjs` |
-| Apache Arrow 17.0.0 | `apache-arrow` | `apache-arrow@17.0.0/arrow.mjs` |
-| html2canvas-pro 2.6.8 (used by `__artefact.export`) | `html2canvas-pro` | `html2canvas-pro@2.6.8/html2canvas-pro.mjs` |
+| Shiki 4.8.2 | `shiki` | `shiki@4.8.2/shiki.mjs` |
+| Apache Arrow 21.2.0 | `apache-arrow` | `apache-arrow@21.2.0/arrow.mjs` |
+| html2canvas-pro 2.7.0 (used by `__artefact.export`) | `html2canvas-pro` | `html2canvas-pro@2.7.0/html2canvas-pro.mjs` |
 | jsPDF 4.2.1 (used by `__artefact.export`; optional canvg/DOMPurify/html2canvas imports removed) | `jspdf` | `jspdf@4.2.1/jspdf.mjs` |
 | pptxgenjs 4.0.1 (used by `__artefact.export`) | `pptxgenjs` | `pptxgenjs@4.0.1/pptxgen.mjs` |
 | oa-ui 1.0.1 (first-party UI helpers; its stylesheet is `/_runtime/libs/oa-ui@1/oa-ui.css`, see below) | `oa-ui` | `oa-ui@1.0.1/oa-ui.mjs` |

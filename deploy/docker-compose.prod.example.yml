@@ -1,7 +1,7 @@
 # Production Docker Compose example for Capsilo.
 #
 # Services:
-#   - postgres: PostgreSQL 18 (internal db_net only; never published on the host)
+#   - postgres: PostgreSQL 19 (internal db_net only; never published on the host)
 #   - migrate:  one-shot schema migrations + least-privilege frontend role provisioning
 #   - backend:  serve-backend (API, SSO/OIDC/SAML, OAuth 2.1, DocDB admin, /mcp, internal :9090/metrics)
 #   - frontend: serve-frontend (least-privilege PG role, SPA, artefact & CDN hosts, /_r/*, internal :9090/metrics)
@@ -18,7 +18,7 @@
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-capsilo}

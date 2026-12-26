@@ -1,4 +1,4 @@
-// oa-ui — behaviour companion of the Open-Artefacts template kit.
+// oa-ui — behaviour companion of the Capsilo template kit.
 //
 //   <link rel="stylesheet" href="/_runtime/libs/oa-ui@1/oa-ui.css">
 //   <script type="module">

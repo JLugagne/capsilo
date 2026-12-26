@@ -46,20 +46,20 @@
     },
     {
       "name": "marked",
-      "version": "18.4.2",
+      "version": "18.4.4",
       "license": "MIT",
-      "dir": "marked@18.4.2",
+      "dir": "marked@18.4.4",
       "imports": {
-        "marked": "marked@18.4.2/marked.mjs"
+        "marked": "marked@18.4.4/marked.mjs"
       }
     },
     {
       "name": "dompurify",
-      "version": "3.5.1",
+      "version": "3.5.2",
       "license": "(MPL-2.0 OR Apache-2.0)",
-      "dir": "dompurify@3.5.1",
+      "dir": "dompurify@3.5.2",
       "imports": {
-        "dompurify": "dompurify@3.5.1/purify.mjs"
+        "dompurify": "dompurify@3.5.2/purify.mjs"
       }
     },
     {
@@ -73,22 +73,22 @@
     },
     {
       "name": "lucide",
-      "version": "1.94.0",
+      "version": "1.96.0",
       "license": "ISC",
-      "dir": "lucide@1.94.0",
+      "dir": "lucide@1.96.0",
       "imports": {
-        "lucide": "lucide@1.94.0/lucide.mjs"
+        "lucide": "lucide@1.96.0/lucide.mjs"
       }
     },
     {
       "name": "three",
-      "version": "0.187.0",
+      "version": "0.188.0",
       "license": "MIT",
-      "dir": "three@0.187.0",
+      "dir": "three@0.188.0",
       "imports": {
-        "three": "three@0.187.0/three.module.js",
-        "three/addons/OrbitControls.js": "three@0.187.0/addons/OrbitControls.js",
-        "three/addons/GLTFLoader.js": "three@0.187.0/addons/GLTFLoader.js"
+        "three": "three@0.188.0/three.module.js",
+        "three/addons/OrbitControls.js": "three@0.188.0/addons/OrbitControls.js",
+        "three/addons/GLTFLoader.js": "three@0.188.0/addons/GLTFLoader.js"
       }
     },
     {
@@ -118,20 +118,20 @@
     },
     {
       "name": "shiki",
-      "version": "4.6.1",
+      "version": "4.8.2",
       "license": "MIT",
-      "dir": "shiki@4.6.1",
+      "dir": "shiki@4.8.2",
       "imports": {
-        "shiki": "shiki@4.6.1/shiki.mjs"
+        "shiki": "shiki@4.8.2/shiki.mjs"
       }
     },
     {
       "name": "apache-arrow",
-      "version": "17.0.0",
+      "version": "21.2.0",
       "license": "Apache-2.0",
-      "dir": "apache-arrow@17.0.0",
+      "dir": "apache-arrow@21.2.0",
       "imports": {
-        "apache-arrow": "apache-arrow@17.0.0/arrow.mjs"
+        "apache-arrow": "apache-arrow@21.2.0/arrow.mjs"
       }
     },
     {
@@ -143,11 +143,11 @@
     },
     {
       "name": "html2canvas-pro",
-      "version": "2.6.8",
+      "version": "2.7.0",
       "license": "MIT",
-      "dir": "html2canvas-pro@2.6.8",
+      "dir": "html2canvas-pro@2.7.0",
       "imports": {
-        "html2canvas-pro": "html2canvas-pro@2.6.8/html2canvas-pro.mjs"
+        "html2canvas-pro": "html2canvas-pro@2.7.0/html2canvas-pro.mjs"
       }
     },
     {

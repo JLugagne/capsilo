@@ -1,5 +1,5 @@
-oa-ui is part of Open-Artefacts (https://github.com/JLugagne/open-artefacts) and is
-distributed under the same terms as the Open-Artefacts project.
+oa-ui is part of Capsilo (https://github.com/JLugagne/capsilo) and is
+distributed under the same terms as the Capsilo project.
 
 Its stylesheet (/_runtime/libs/oa-ui@1/oa-ui.css) bundles the Geist and Geist Mono
 fonts, Copyright 2024 The Geist Project Authors, licensed under the SIL Open Font

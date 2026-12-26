@@ -105,7 +105,7 @@ Both Deployments (`backend` and `frontend`) are stateless and default to `replic
 ## 4. Docker Compose deployment
 
 The `docker-compose.yml` stack mirrors the k3s architecture with 5 services:
-- `postgres` (`postgres:18-alpine`, volume mounted on `/var/lib/postgresql`)
+- `postgres` (`postgres:19-alpine`, volume mounted on `/var/lib/postgresql`)
 - `migrate` (migrations + `capsilo_renderer` role provisioning, re-run on each upgrade so the role gets new grants such as the upsert-only rights on `artefacts_view_counts` and the column read on `artefacts_instance_policy`, without which the renderer cannot load artefacts; the migrations install the `unaccent` extension used by full-text search, a trusted extension that the database owner can create without superuser rights, available in the official and CloudNativePG PostgreSQL images)
 - `backend` (`serve-backend`, API + SSO + MCP on `:8081`)
 - `frontend` (`serve-frontend`, limited PG role, SPA + artefact hosts + app-host `/_r/*` APIs on internal `:8080`)
