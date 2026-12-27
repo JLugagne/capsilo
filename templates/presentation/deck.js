@@ -1,4 +1,5 @@
 import { onTheme, token } from 'oa-ui';
+import DOMPurify from 'dompurify';
 
 const slides = Array.from(document.querySelectorAll('.slide'));
 const bar = document.getElementById('bar');
@@ -58,7 +59,14 @@ function toggleFullscreen() {
 }
 
 function parseMermaidSvg(svg) {
-  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  // Sanitize the generated markup before parsing it; Mermaid HTML labels live in
+  // <foreignObject>, an HTML integration point, so keep that element and sanitize its children.
+  const safeSvg = DOMPurify.sanitize(svg, {
+    ADD_TAGS: ['foreignObject'],
+    HTML_INTEGRATION_POINTS: { foreignobject: true },
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed'],
+  });
+  const doc = new DOMParser().parseFromString(safeSvg, 'image/svg+xml');
   const svgEl = doc.documentElement;
   if (
     !svgEl ||

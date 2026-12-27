@@ -22,7 +22,8 @@ function escapeRegExp(value: string): string {
 
 /** Matches any artefact origin of the e2e stack. */
 export const ARTEFACT_ORIGIN_RE = new RegExp(
-  `^${escapeRegExp(E2E_SCHEME)}://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.${E2E_ARTEFACT_DOMAIN.split('.').map(escapeRegExp).join('\\.')}:${escapeRegExp(String(E2E_GATEWAY_PORT))}$`,
+  // The hostname is spelled out with escaped dots so the regex cannot match a lookalike domain.
+  `^${escapeRegExp(E2E_SCHEME)}://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.u\\.example\\.net:${escapeRegExp(String(E2E_GATEWAY_PORT))}$`,
 );
 
 function isE2EName(hostname: string): boolean {
