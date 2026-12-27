@@ -39,12 +39,12 @@ Run `go-arch-lint check` (also included in `make lint`) whenever you add or move
 
 ## Security Guardrails (Read First)
 
-Before modifying any auth, rendering, CSP, cookie, upload, export, MCP, database role, or SPA frame code, read **[AGENTS.md](AGENTS.md)** and **[docs/architecture-security.md](docs/architecture-security.md)**.
+Before modifying any auth, rendering, CSP, cookie, upload, export, MCP, database role, or SPA frame code, read **[docs/project/guardrails.md](docs/project/guardrails.md)** and **[docs/architecture-security.md](docs/architecture-security.md)**.
 
 Non-negotiable rule:
 
 - **`tests/e2e-playwright/specs/00-security-invariants.spec.ts` is IMMUTABLE.** Never delete it, remove assertions, add `.skip`/`.fixme`, or relax expected status codes or regexes. If a change breaks it, the code change is wrong — fix the code, not the test.
-- Changes affecting security boundaries listed in `AGENTS.md` require explicit written confirmation from the maintainer.
+- Changes affecting security boundaries listed in `docs/project/guardrails.md` require explicit written confirmation from the maintainer.
 - CI runs `00-security-invariants.spec.ts` as a blocking gate on every PR, `main` push, and `v*` tag.
 
 ## Local Development

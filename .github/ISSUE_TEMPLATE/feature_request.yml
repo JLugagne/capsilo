@@ -39,7 +39,7 @@ body:
     id: security_considerations
     attributes:
       label: Security / sandbox impact (optional)
-      description: Note whether this touches the iframe sandbox, CSP, cookies, host separation, PostgreSQL roles, anti-IDOR rules, or admin privileges (see `AGENTS.md`).
+      description: Note whether this touches the iframe sandbox, CSP, cookies, host separation, PostgreSQL roles, anti-IDOR rules, or admin privileges (see `docs/project/guardrails.md`).
     validations:
       required: false
 

@@ -1,7 +1,7 @@
 # Roadmap — towards state-of-the-art artefact sharing
 
 Status legend: `todo` · `design` (open questions pending) · `wip` · `done` · `deferred` (kept for later, not scheduled) · `dropped` (decided against, with the date).
-Items flagged **🔒 human sign-off** touch the sandbox invariants of `AGENTS.md` (Host Shell bridge, CSP,
+Items flagged **🔒 human sign-off** touch the sandbox invariants of `docs/project/guardrails.md` (Host Shell bridge, CSP,
 `frame-ancestors`) and MUST NOT be implemented without an approved security design and new invariant tests.
 
 ## Phase 1 — Foundations & quick wins

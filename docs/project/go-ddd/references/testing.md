@@ -26,6 +26,6 @@ Rules
   ```
 - Assert errors with `errors.Is(err, domain.ErrX)`, never by string.
 - Table-driven tests for parsers and matchers; `t.Helper()` in builders.
-- E2E helpers: `startPostgres(t)` (skips in `-short` and without Docker), `newEnv(t)` builds `httpserver` + modules exactly like `cmd/serve`, `client` with cookie jar, `expect(t, step, resp, status)`.
+- E2E helpers: `startPostgres(t)` (skips in `-short` and without Docker), `newEnv(t)` builds `httpserver` + modules exactly like `cmd/<app>/serve.go`, `client` with cookie jar, `expect(t, step, resp, status)`.
 - Bug fix: write the failing test first, then fix.
 - Commands: `make test-short` (no containers), `make test` (`go test -race -count=1 ./...`), `make lint`.

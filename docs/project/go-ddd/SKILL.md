@@ -5,7 +5,7 @@ description: Hexagonal / DDD layout for Go services organised in bounded context
 
 # go-ddd: bounded-context hexagonal architecture for Go
 
-Templates for every file kind are in `references/templates.md`, the test strategy in `references/testing.md`, the arch-lint config in `references/go-arch-lint.yml`.
+Templates for every file kind are in `docs/project/go-ddd/references/templates.md`, the test strategy in `docs/project/go-ddd/references/testing.md`, the arch-lint config in `docs/project/go-ddd/references/go-arch-lint.yml`.
 
 ## 1. Repository layout
 
@@ -80,13 +80,13 @@ Package naming: port packages are `<noun>repo`, `<noun>uc`, `<noun>pub`, `<noun>
 | `pkg/<ctx>/http/v1` | JSON structs with snake_case tags; timestamps as RFC3339 strings; optional values as pointers | Anything from `internal/` |
 
 ### Errors
-`domain/errors.go` defines a `*Error{Code, Message, parent}` with `NewError` for **category sentinels** (`ErrNotFound`, `ErrValidation`, `ErrConflict`, `ErrForbidden`, `ErrUnauthorized`) and `Wrap(category, CODE, msg)` for concrete errors (`ErrOrderNotFound = Wrap(ErrNotFound, "ORDER_NOT_FOUND", ...)`). Inbound maps families with `errors.Is` to status codes and writes `{code, message}`; unknown errors become a logged generic 500. Each context has its own `errors.go`; never share error values across contexts (the bridge translates).
+`internal/<c>/domain/errors.go` defines a `*Error{Code, Message, parent}` with `NewError` for **category sentinels** (`ErrNotFound`, `ErrValidation`, `ErrConflict`, `ErrForbidden`, `ErrUnauthorized`) and `Wrap(category, CODE, msg)` for concrete errors (`ErrOrderNotFound = Wrap(ErrNotFound, "ORDER_NOT_FOUND", ...)`). Inbound maps families with `errors.Is` to status codes and writes `{code, message}`; unknown errors become a logged generic 500. Each context has its own `errors.go`; never share error values across contexts (the bridge translates).
 
 ### Unit of work
 `domain/uow`: `Repositories` interface (one accessor per tx-bound repo) + `UnitOfWork.Do(ctx, fn func(ctx, r Repositories) error) error` (commit on nil, rollback otherwise, fn's error returned unchanged). The pg implementation builds the same repository constructors on `pgx.Tx` thanks to the `DBTX` interface (satisfied by `*pgxpool.Pool` and `pgx.Tx`). Events produced inside `Do` are collected and published after it returns.
 
 ### Persistence
-- Each context owns its tables, prefixed by context name (`<c>_orders`), and its own goose migrations in `outbound/pgadapter/migrations/NNNNN_name.sql`, embedded with `//go:embed migrations/*.sql` and exposed by `Migrations() fs.FS`; `internal/pkg/postgres.Migrate(ctx, pool, fs, "<context>", log)` runs them with a per-context version table. `Migrate` must be idempotent; `New` calls it.
+- Each context owns its tables, prefixed by context name (`<c>_orders`), and its own goose migrations in `internal/<c>/outbound/pgadapter/migrations/NNNNN_name.sql`, embedded with `//go:embed migrations/*.sql` and exposed by `Migrations() fs.FS`; `internal/pkg/postgres.Migrate(ctx, pool, fs, "<context>", log)` runs them with a per-context version table. `Migrate` must be idempotent; `New` calls it.
 - Optimistic locking with a `version` column for concurrently edited aggregates (`ErrVersionConflict`).
 
 ## 3. Boundaries (go-arch-lint, `.go-arch-lint.yml`)
@@ -114,13 +114,13 @@ Consequences to respect even where the linter is lax:
 - `shared_pkg` (`internal/pkg`) is pure technical plumbing (HTTP server, JSON helpers, logger in ctx, config loading, Postgres pool/migrate). If it needs a domain type, it is in the wrong place.
 - `pkg/<c>/http/v1` is the only thing an external client (frontend, CLI tools, other services) may import.
 
-Copy `references/go-arch-lint.yml` and add one block per context. `make lint` runs `go vet`, `golangci-lint run` and `go-arch-lint check`.
+Copy `docs/project/go-ddd/references/go-arch-lint.yml` and add one block per context. `make lint` runs `go vet`, `golangci-lint run` and `go-arch-lint check`.
 
 ## 4. Workflows
 
 ### New bounded context `<c>`
 1. Create `internal/<c>/{domain,app,inbound/http/{commands,queries,converters,shared},outbound/pgadapter/migrations}` and `pkg/<c>/http/v1`.
-2. `domain/errors.go` (categories + Wrap), `domain/ids.go`, `domain/actor.go` if the context needs an actor.
+2. `internal/<c>/domain/errors.go` (categories + Wrap), `internal/<c>/domain/ids.go`, `internal/<c>/domain/actor.go` if the context needs an actor.
 3. `init.go` with `Deps`, `Module`, `Migrate`, `New`.
 4. Add the context's components and deps to `.go-arch-lint.yml`; wire `<c>.New` in `cmd/<app>/serve.go` (and `worker.go` / `migrate.go`).
 5. Add an e2e test file in `tests/e2e-api/<c>_test.go` with a `new<C>Env(t)`.
@@ -130,7 +130,7 @@ Copy `references/go-arch-lint.yml` and add one block per context. `make lint` ru
 2. Port `domain/repositories/<x>repo/<x>.go` and its mock `<x>repotest/mock.go` (if the go-surgeon `interface` tool is available, use it to generate interface + mock together; otherwise follow the mock template exactly).
 3. If written inside a transaction, add the accessor to `uow.Repositories`, `uowtest.MockRepositories` and `pgadapter.txRepositories`.
 4. Use-case port `domain/usecases/<x>uc/<x>.go` (`<X>Commands`, `<X>Queries`).
-5. `app/<x>.go` implementation, add the dependency to `app.Deps`/`App`/`New`, add `var _` lines in `app/ports.go`.
+5. `app/<x>.go` implementation, add the dependency to `app.Deps`/`App`/`New`, add `var _` lines in `internal/<c>/app/ports.go`.
 6. Write `app/<x>_test.go` (package `app_test`) using mocks. When fixing a bug: failing test first, then the fix.
 7. Postgres: migration `NNNNN_<name>.sql`, `outbound/pgadapter/<x>.go` (constructor returns the port), wire it in `init.go`.
 8. HTTP: v1 DTOs in `pkg/<c>/http/v1`, converters, handlers in `commands/`/`queries/`, extend the sub-package `App` interface, register routes in `SetupRouter`.

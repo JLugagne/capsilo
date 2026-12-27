@@ -411,7 +411,7 @@ type txRepositories struct{ tx pgx.Tx }
 func (r txRepositories) Xs() xrepo.XRepository { return NewXRepository(r.tx) }
 ```
 
-`migrations/00001_core.sql`:
+`internal/<c>/outbound/pgadapter/migrations/00001_core.sql`:
 ```sql
 -- +goose Up
 CREATE TABLE <c>_xs (
