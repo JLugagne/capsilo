@@ -1,6 +1,11 @@
 ---
 watches:
   - "internal/admin/**"
+ignore:
+  - "**/*_test.go"
+  - "**/testdata/**"
+  - "**/*test/**"
+  - "**/migrations/**"
 hash_mode: surface
 code_hash: sha256:a5ac3b752433acd8b2c11e1bebb9c93016476976c3eab6a7bbcb480a2f261d82
 ---

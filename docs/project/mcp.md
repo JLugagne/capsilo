@@ -1,6 +1,11 @@
 ---
 watches:
   - "internal/mcp/**"
+ignore:
+  - "**/*_test.go"
+  - "**/testdata/**"
+  - "**/*test/**"
+  - "**/migrations/**"
 hash_mode: surface
 code_hash: sha256:f5bf7b064debffdbd5f1e9c6d819b34e1524c73d0d2eef33712674820fa64120
 ---

@@ -9,6 +9,11 @@ watches:
   - "internal/identity/inbound/http/router.go"
   - "internal/artefacts/domain/**"
   - "internal/artefacts/inbound/http/uploads/**"
+ignore:
+  - "**/*_test.go"
+  - "**/testdata/**"
+  - "**/*test/**"
+  - "internal/renderer/inbound/http/libs/**"
 hash_mode: surface
 code_hash: sha256:1c78c5ba0ce23c4092f7e0f0ba145a3563eed5e9f952c7071bd5291791a115d4
 ---

@@ -8,6 +8,19 @@ watches:
   - "web/tsconfig.json"
   - "templates/embed.go"
   - "skills/embed.go"
+ignore:
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/testdata/**"
+  - "web/package-lock.json"
+  - "templates/**/app.js"
+  - "templates/**/deck.js"
+  - "templates/**/scene.js"
+  - "templates/**/style.css"
+  - "templates/**/index.html"
+  - "templates/**/manifest.json"
+  - "templates/**/artefact.json"
+  - "skills/capsilo-mcp/**"
 hash_mode: surface
 code_hash: sha256:f52593f9e2604b3aaa111b21f2800c1ef88ff50756372f41051b3ced025e8479
 ---

@@ -10,15 +10,21 @@ watches:
   - ".github/workflows/**"
   - ".github/PULL_REQUEST_TEMPLATE.md"
   - ".githooks/**"
-  - ".bolis.yml"
   - ".golangci.yml"
   - ".go-arch-lint.yml"
   - ".gitleaks.toml"
   - ".dockerignore"
   - "go.mod"
   - "go.sum"
+ignore:
+  - "deploy/nginx/e2e-certs/**"
+  - "**/*_test.go"
+  - "**/migrations/**"
+  - "**/cdnlibs/**"
+  - "**/node_modules/**"
+  - "**/dist/**"
 hash_mode: raw
-code_hash: sha256:eab9b3ade9dc3d69a5f0234bf33acdb766c767aa39f412ddcc20078e65ed9262
+code_hash: sha256:ebec7e0bed97ce870e2fccea2002d9665c91194c1709f7d69877b15b806a51b0
 ---
 # Build, CI and deployment workflows
 
@@ -35,7 +41,6 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 - Release scripts: `scripts/push-images-on-tag.sh`, `scripts/run-playwright-docker.sh`
 - CI workflows: `.github/workflows/ci-and-release.yml`, `.github/workflows/codeql.yml`, `.github/workflows/auto-tag.yml`, `.github/workflows/dependabot-auto-merge.yml`
 - Local docs freshness hook: `.githooks/pre-push` (enable with `git config core.hooksPath .githooks`)
-- Bolis config: `.bolis.yml` holds global hash ignores (CDN libs, generated assets, tests/mocks, migrations, templates/skill bodies); per-sheet inclusions are the `watches:` lists in `docs/project/*.md` frontmatter
 - Architecture lint config: `.go-arch-lint.yml`; linter config: `.golangci.yml`; secret scan config: `.gitleaks.toml`
 
 ## Common commands
