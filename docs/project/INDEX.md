@@ -46,7 +46,7 @@ Capsilo is a self-hosted platform for interactive web artefacts, served as a sin
 
 1. Read this index, then only the 1–2 sheets matching your task; they list key files, public contracts, wiring and gotchas.
 2. Check normative rules in `docs/project/guardrails.md`, architecture in `docs/architecture-security.md`, Go conventions in `docs/project/go-ddd/SKILL.md`.
-3. After changing topology, public contracts or cited paths, run `bolis check --format md` (pre-push hook does it too). Review stale sheets with `bolis diff docs/project/<sheet>.md`, update them, then `bolis stamp docs/project/<sheet>.md`. No bolis binary? The hook bootstraps pinned v0.1.2 automatically; or install/setup from `docs/project/workflows.md`.
+3. After changing topology, public contracts or cited paths, run `bolis check --format md` (pre-push hook does it too). Review stale sheets with `bolis diff docs/project/<sheet>.md`, update them, then `bolis stamp docs/project/<sheet>.md`. No bolis binary? Install it from https://github.com/JLugagne/bolis (pinned v0.1.2 is used in CI); the hook will stop and point there if it is missing.
 
 ## Entrypoints and commands
 

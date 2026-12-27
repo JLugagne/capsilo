@@ -24,7 +24,7 @@ ignore:
   - "**/node_modules/**"
   - "**/dist/**"
 hash_mode: raw
-code_hash: sha256:68b4e320b78db4a193cc131dbbb44f743df8b2452912e40a35695dbdb3265f72
+code_hash: sha256:ebec7e0bed97ce870e2fccea2002d9665c91194c1709f7d69877b15b806a51b0
 ---
 # Build, CI and deployment workflows
 
@@ -52,7 +52,7 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 
 ## CI and runtime wiring
 - `ci-and-release.yml`: `verify` (bolis documentation freshness check, SPA build, Playwright typecheck, vet/unit, golangci-lint, go-arch-lint), `vulncheck` (govulncheck, npm audit, Trivy image scan), `templates-preview`, PostgreSQL integration/e2e-api, and Playwright E2E (manual dispatch, including immutable security invariants), then image publishing on tags. The bolis step downloads pinned v0.1.2 with a SHA-256 check and fails the PR on stale `docs/project/` sheets.
-- `.githooks/pre-push` runs the same `bolis check --format md` before every push, bootstrapping the pinned v0.1.2 binary into `$XDG_CACHE_HOME/capsilo` with the same SHA-256 check when `bolis` is not on `PATH`; enable it once per clone with `git config core.hooksPath .githooks`.
+- `.githooks/pre-push` runs the same `bolis check --format md` before every push; it requires `bolis` on `PATH` (or `BOLIS_BIN`) and points to https://github.com/JLugagne/bolis with an install hint when missing. Enable it once per clone with `git config core.hooksPath .githooks`.
 - Compose topology: `postgres` → `migrate` (provisions `capsilo_renderer`) → `backend` (`/api`, `/auth`, `/oauth`, `/mcp`, admin) and `frontend` (SPA, `/_r/*`, artefact hosts, CDN) plus `gateway` (Nginx) and optional Dex OIDC profile.
 - Production/k3s keeps the same pod split and requires two domains (`app_host` and a separate registrable `artefact_host`), wildcard DNS/TLS for artefacts, and `CAPSILO_SECURITY__MASTER_KEY` kept outside the database backup.
 - `CAPSILO_POSTGRES__FRONTEND_DSN` is mandatory for `serve-frontend`; migrations must run before rolling pods on upgrade (`docs/operations.md`).
