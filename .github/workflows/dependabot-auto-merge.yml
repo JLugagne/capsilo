@@ -16,6 +16,10 @@ name: Dependabot auto-merge
 # 3. Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull
 #    requests (only needed if branch rules require an approving review)
 # 4. Settings -> Code security -> Dependabot alerts & Dependabot security updates
+# 5. Settings -> Secrets and variables -> Actions -> Repository secrets -> AUTO_MERGE_TOKEN
+#    (fine-grained PAT scoped to this repo with Contents/Pull requests/Workflows: R&W so
+#    auto-merged PRs trigger `on: push` -> CI & Publish GHCR -> Auto tag; falls back to
+#    GITHUB_TOKEN if unset)
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -79,10 +83,10 @@ jobs:
         if: steps.decide.outputs.eligible == 'true'
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          # Best-effort approve (succeeds when "Allow GitHub Actions to create and approve
-          # pull requests" is enabled; harmless if branch rules do not require reviews).
+          # Best-effort approve (succeeds when using a PAT or when "Allow GitHub Actions to
+          # create and approve pull requests" is enabled; harmless if no review is required).
           gh pr review --approve "$PR_URL" || true
           gh pr merge --auto --squash "$PR_URL"
