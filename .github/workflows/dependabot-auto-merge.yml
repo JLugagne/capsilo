@@ -20,6 +20,8 @@ name: Dependabot auto-merge
 #    (fine-grained PAT scoped to this repo with Contents/Pull requests/Workflows: R&W so
 #    auto-merged PRs trigger `on: push` -> CI & Publish GHCR -> Auto tag; falls back to
 #    GITHUB_TOKEN if unset)
+# 6. Settings -> Actions -> Policies -> allow `pull_request_target` for this workflow file
+#    (public repositories block `pull_request_target` by default since 2026-12-02)
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]

@@ -24,7 +24,7 @@ ignore:
   - "**/node_modules/**"
   - "**/dist/**"
 hash_mode: raw
-code_hash: sha256:ebec7e0bed97ce870e2fccea2002d9665c91194c1709f7d69877b15b806a51b0
+code_hash: sha256:e67b8fb248e31edb8f97393ee1b291a6c82d7e8c8c069454e9414193ee82c317
 ---
 # Build, CI and deployment workflows
 
@@ -56,6 +56,7 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 - Compose topology: `postgres` → `migrate` (provisions `capsilo_renderer`) → `backend` (`/api`, `/auth`, `/oauth`, `/mcp`, admin) and `frontend` (SPA, `/_r/*`, artefact hosts, CDN) plus `gateway` (Nginx) and optional Dex OIDC profile.
 - Production/k3s keeps the same pod split and requires two domains (`app_host` and a separate registrable `artefact_host`), wildcard DNS/TLS for artefacts, and `CAPSILO_SECURITY__MASTER_KEY` kept outside the database backup.
 - `CAPSILO_POSTGRES__FRONTEND_DSN` is mandatory for `serve-frontend`; migrations must run before rolling pods on upgrade (`docs/operations.md`).
+- Public repos block `pull_request_target` by default; `.github/workflows/dependabot-auto-merge.yml` needs an active repository Actions policy allowing that event for its workflow path.
 
 ## Non-obvious gotchas
 - Never run `docker compose down -v` on a developer's local stack; it deletes the PostgreSQL volume. After rebuilding `backend`/`frontend`, restart `gateway` to refresh container DNS.
