@@ -62,4 +62,4 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 - `.go-arch-lint.yml` enforces acyclic context boundaries; add imports only through allowed ports/bridges.
 - `tests/e2e-playwright/specs/00-security-invariants.spec.ts` and the security invariants in `docs/project/guardrails.md` are immutable; CI runs them as a blocking gate.
 - `tools/cdnlibs` builds vendored library bundles copied into `internal/pkg/cdnlibs`; they are ignored from doc hashes but must stay in sync for template exports/import maps.
-- `deploy/nginx/e2e-certs` and generated `web/dist` are local/test artifacts, not source contracts.
+- Generated nginx e2e certificates and generated `web/dist` are local/test artifacts, not source contracts.

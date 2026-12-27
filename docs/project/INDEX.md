@@ -12,8 +12,14 @@ ignore:
   - "**/migrations/**"
   - ".agents/**"
   - ".claude/**"
+  - "deploy/nginx/e2e-certs/**"
+  - "web/tsconfig.tsbuildinfo"
+  - "*.local.yaml"
+  - ".env"
+  - "opencode.json"
+  - "bin/**"
 hash_mode: paths
-code_hash: sha256:17b5dab7c74ca99e6ea15349862e4c346428f3b03753af134b906882b16a8dbe
+code_hash: sha256:e26c328b990e248e4da4050537e41b478da58ec6f4c40da35e6912d324bcf661
 ---
 # Project index
 
