@@ -1,12 +1,6 @@
 ---
 watches:
   - "internal/renderer/**"
-ignore:
-  - "**/*_test.go"
-  - "**/testdata/**"
-  - "**/*test/**"
-  - "**/migrations/**"
-  - "internal/renderer/inbound/http/libs/**"
 hash_mode: surface
 code_hash: sha256:f9e5b3e9a160588bcde41bce56f1a5c1abd5f26fe27c34ad6d707f5c77e2d07a
 ---

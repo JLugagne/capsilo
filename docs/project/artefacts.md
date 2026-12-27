@@ -1,11 +1,6 @@
 ---
 watches:
   - "internal/artefacts/**"
-ignore:
-  - "**/*_test.go"
-  - "**/testdata/**"
-  - "**/*test/**"
-  - "**/migrations/**"
 hash_mode: surface
 code_hash: sha256:1ce464a4d7cc66da53632e2e8c653df907589f0c947f39d9d36413659bb68a4e
 ---

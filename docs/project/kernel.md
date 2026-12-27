@@ -4,11 +4,6 @@ watches:
   - "main.go"
   - "internal/pkg/**"
   - "pkg/**"
-ignore:
-  - "internal/pkg/cdnlibs/**"
-  - "**/*_test.go"
-  - "**/testdata/**"
-  - "**/*test/**"
 hash_mode: surface
 code_hash: sha256:4420f9bd97d8600f6ed70ac4b04c1c4079e04cc1db0cd0235da18668f7dbfda7
 ---

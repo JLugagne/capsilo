@@ -1,25 +1,8 @@
 ---
 watches:
   - "**"
-ignore:
-  - "**/cdnlibs/**"
-  - "**/node_modules/**"
-  - "**/dist/**"
-  - "**/.git/**"
-  - "**/*_test.go"
-  - "**/*test/**"
-  - "tests/**"
-  - "**/migrations/**"
-  - ".agents/**"
-  - ".claude/**"
-  - "deploy/nginx/e2e-certs/**"
-  - "web/tsconfig.tsbuildinfo"
-  - "*.local.yaml"
-  - ".env"
-  - "opencode.json"
-  - "bin/**"
 hash_mode: paths
-code_hash: sha256:e26c328b990e248e4da4050537e41b478da58ec6f4c40da35e6912d324bcf661
+code_hash: sha256:2fbabb7346430bbe2a32ea9eb369a1f41f414cef9308e13921d4fc3a487a6b99
 ---
 # Project index
 

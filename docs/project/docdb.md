@@ -1,11 +1,6 @@
 ---
 watches:
   - "internal/docdb/**"
-ignore:
-  - "**/*_test.go"
-  - "**/testdata/**"
-  - "**/*test/**"
-  - "**/migrations/**"
 hash_mode: surface
 code_hash: sha256:62c4df1f24bdc6051528c1ca11c574a3d6c60f2cc58a87494693b47327406f1b
 ---

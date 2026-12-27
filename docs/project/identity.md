@@ -1,11 +1,6 @@
 ---
 watches:
   - "internal/identity/**"
-ignore:
-  - "**/*_test.go"
-  - "**/testdata/**"
-  - "**/*test/**"
-  - "**/migrations/**"
 hash_mode: surface
 code_hash: sha256:9e7c81aebd655223f011237a888e5a2ab72c2321f969afc263ccf4d00eeb720b
 ---
