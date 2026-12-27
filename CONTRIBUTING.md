@@ -39,12 +39,12 @@ Run `go-arch-lint check` (also included in `make lint`) whenever you add or move
 
 ## Security Guardrails (Read First)
 
-Before modifying any auth, rendering, CSP, cookie, upload, export, MCP, database role, or SPA frame code, read **[AGENTS.md](AGENTS.md)** and **[docs/architecture-security.md](docs/architecture-security.md)**.
+Before modifying any auth, rendering, CSP, cookie, upload, export, MCP, database role, or SPA frame code, read **[docs/project/guardrails.md](docs/project/guardrails.md)** and **[docs/architecture-security.md](docs/architecture-security.md)**.
 
 Non-negotiable rule:
 
 - **`tests/e2e-playwright/specs/00-security-invariants.spec.ts` is IMMUTABLE.** Never delete it, remove assertions, add `.skip`/`.fixme`, or relax expected status codes or regexes. If a change breaks it, the code change is wrong — fix the code, not the test.
-- Changes affecting security boundaries listed in `AGENTS.md` require explicit written confirmation from the maintainer.
+- Changes affecting security boundaries listed in `docs/project/guardrails.md` require explicit written confirmation from the maintainer.
 - CI runs `00-security-invariants.spec.ts` as a blocking gate on every PR, `main` push, and `v*` tag.
 
 ## Local Development
@@ -57,6 +57,14 @@ Non-negotiable rule:
 - `golangci-lint`, `go-arch-lint`, and `goimports` (for linting and formatting)
 
 ### Running Locally
+
+Enable the local pre-push documentation freshness hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hook runs `bolis check --format md` and blocks pushes when `docs/project/` is stale; install bolis from https://github.com/JLugagne/bolis first (pinned v0.1.2 is used in CI). See `docs/project/INDEX.md` for how to update and stamp the sheets.
 
 Start the local Compose stack (app on `http://app.localhost:8080`, artefacts on `http://<uuid>.usercontent.localhost:8080`, MCP on `http://localhost:8080/mcp`):
 

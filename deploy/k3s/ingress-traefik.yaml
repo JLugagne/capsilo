@@ -22,7 +22,7 @@
 # cert-manager) for the artefact domain; it also covers cdn.u.example-usercontent.com. The
 # app keeps its own single-host certificate.
 #
-# Access logs & capability URLs (AGENTS.md §3b):
+# Access logs & capability URLs (docs/project/guardrails.md §3b):
 #   Presigned uploads (POST /api/v1/uploads/<token>) and render tokens (/t/<token>/*) carry
 #   bearer capabilities in the URL path. When Traefik access logs are enabled, disable them
 #   for those routes (Traefik v3+: `observability: { accessLogs: false }` on a dedicated

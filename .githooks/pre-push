@@ -1,0 +1,42 @@
+#!/bin/sh
+# Pre-push gate: block pushes when docs/project is stale relative to watched code.
+set -eu
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+find_bolis() {
+  if [ -n "${BOLIS_BIN:-}" ] && [ -x "$BOLIS_BIN" ]; then
+    printf '%s\n' "$BOLIS_BIN"
+    return 0
+  fi
+  if command -v bolis >/dev/null 2>&1; then
+    command -v bolis
+    return 0
+  fi
+  if [ -x "${HOME:-}/.local/bin/bolis" ]; then
+    printf '%s\n' "$HOME/.local/bin/bolis"
+    return 0
+  fi
+  return 1
+}
+
+if ! bolis_bin="$(find_bolis)"; then
+  cat >&2 <<'EOF'
+bolis is required to check docs/project freshness before pushing.
+Install it from https://github.com/JLugagne/bolis (pinned v0.1.2 is used in CI),
+or set BOLIS_BIN to its path. Bypass once with: git push --no-verify
+EOF
+  exit 1
+fi
+
+if ! "$bolis_bin" check --format md; then
+  cat >&2 <<'EOF'
+
+Documentation is stale: update docs/project before pushing.
+  bolis diff docs/project/<sheet>.md   # inspect watched changes
+  bolis stamp docs/project/<sheet>.md  # after updating the sheet
+Bypass once with: git push --no-verify
+EOF
+  exit 1
+fi

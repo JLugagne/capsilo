@@ -45,7 +45,7 @@ We follow coordinated disclosure and will credit reporters in the advisory unles
 
 ## Security Architecture Summary
 
-For full technical details, see [docs/architecture-security.md](docs/architecture-security.md) and [AGENTS.md](AGENTS.md). Key security boundaries include:
+For full technical details, see [docs/architecture-security.md](docs/architecture-security.md) and [docs/project/guardrails.md](docs/project/guardrails.md). Key security boundaries include:
 
 - **Cross-site per-artefact origin sandbox**: artefacts run only on `<uuid>.<server.artefact_host>` (a different registrable domain than `server.app_host`) inside a restricted `<iframe sandbox="allow-scripts allow-forms allow-popups allow-downloads allow-same-origin">` with a locked-down CSP (`frame-src 'none'`, `object-src 'none'`, `form-action 'none'`, `'wasm-unsafe-eval'` only — never `'unsafe-eval'`).
 - **Static shared library CDN host**: `cdn.<server.artefact_host>` serves only platform-owned static libraries under `/libs/`, never user content or cookies.
