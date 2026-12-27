@@ -1,0 +1,6 @@
+name: "Capsilo CodeQL config"
+
+# Exclude vendored third-party CDN libraries (served verbatim under cdn.<artefact_host>/libs/).
+# Default security query suite is intentionally kept unchanged.
+paths-ignore:
+  - internal/pkg/cdnlibs/libs/**

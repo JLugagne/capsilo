@@ -760,7 +760,7 @@ func (s svc) oauthCSRFMAC(expStr, sessToken, clientID, redirectURI, challenge, m
 }
 
 func sanitizeNextURL(raw string) string {
-	if raw == "" || !strings.HasPrefix(raw, "/") || strings.HasPrefix(raw, "//") {
+	if raw == "" || raw[0] != '/' || (len(raw) > 1 && (raw[1] == '/' || raw[1] == '\\')) {
 		return "/"
 	}
 	for i := 0; i < len(raw); i++ {

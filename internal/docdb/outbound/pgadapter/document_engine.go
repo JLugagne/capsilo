@@ -407,8 +407,8 @@ func (e *documentEngine) Query(ctx context.Context, creds engine.Credentials, co
 		"SELECT %s FROM documents WHERE %s ORDER BY %s LIMIT $%d OFFSET $%d",
 		documentColumns, compiled.whereSQL, compiled.orderBySQL, limitParam, offsetParam,
 	)
-	listArgs := make([]any, 0, len(compiled.allArgs)+2)
-	listArgs = append(listArgs, compiled.allArgs...)
+	listArgs := make([]any, len(compiled.allArgs))
+	copy(listArgs, compiled.allArgs)
 	listArgs = append(listArgs, spec.Limit, spec.Offset)
 
 	rows, err := tx.Query(ctx, listSQL, listArgs...)

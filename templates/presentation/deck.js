@@ -57,6 +57,31 @@ function toggleFullscreen() {
   else document.exitFullscreen?.();
 }
 
+function parseMermaidSvg(svg) {
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const svgEl = doc.documentElement;
+  if (
+    !svgEl ||
+    svgEl.localName !== 'svg' ||
+    svgEl.namespaceURI !== 'http://www.w3.org/2000/svg' ||
+    doc.querySelector('parsererror')
+  ) {
+    throw new Error('Invalid Mermaid SVG output');
+  }
+  svgEl.querySelectorAll('script, iframe, object, embed').forEach((el) => el.remove());
+  for (const el of [svgEl, ...svgEl.querySelectorAll('*')]) {
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase();
+      if (name.startsWith('on')) {
+        el.removeAttribute(attr.name);
+      } else if ((name === 'href' || name === 'xlink:href') && /^\s*(javascript|vbscript):/i.test(attr.value)) {
+        el.removeAttribute(attr.name);
+      }
+    }
+  }
+  return document.importNode(svgEl, true);
+}
+
 async function drawDiagram() {
   const mermaid = window.mermaid;
   if (!mermaid) return;
@@ -84,7 +109,7 @@ async function drawDiagram() {
   });
   try {
     const { svg } = await mermaid.render('deck-diagram-' + seq, text);
-    if (seq === renderSeq) diagram.innerHTML = svg;
+    if (seq === renderSeq) diagram.replaceChildren(parseMermaidSvg(svg));
   } catch (e) {
     diagram.textContent = 'The diagram could not be drawn.';
   }

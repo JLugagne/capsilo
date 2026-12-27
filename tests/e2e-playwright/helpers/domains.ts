@@ -16,9 +16,13 @@ export function artefactOrigin(artefactId: string): string {
 /** Shared static-library origin of the e2e stack (cdn.<artefact domain>): platform libraries only. */
 export const E2E_CDN_ORIGIN = `${E2E_SCHEME}://cdn.${E2E_ARTEFACT_DOMAIN}:${E2E_GATEWAY_PORT}`;
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /** Matches any artefact origin of the e2e stack. */
 export const ARTEFACT_ORIGIN_RE = new RegExp(
-  `^${E2E_SCHEME}://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.${E2E_ARTEFACT_DOMAIN.replace(/\./g, '\\.')}:${E2E_GATEWAY_PORT}$`,
+  `^${escapeRegExp(E2E_SCHEME)}://[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.${E2E_ARTEFACT_DOMAIN.split('.').map(escapeRegExp).join('\\.')}:${escapeRegExp(String(E2E_GATEWAY_PORT))}$`,
 );
 
 function isE2EName(hostname: string): boolean {

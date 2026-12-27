@@ -36,8 +36,11 @@ export function LoginView({
         groups.split(',').map((s) => s.trim()).filter(Boolean),
       );
       if (safeNext !== '/') {
-        window.location.href = safeNext;
-        return;
+        const target = new URL(safeNext, window.location.origin);
+        if (target.origin === window.location.origin) {
+          window.location.assign(target.pathname + target.search + target.hash);
+          return;
+        }
       }
       onLoggedIn(u);
     } catch (ex) {

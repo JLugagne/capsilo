@@ -139,10 +139,11 @@ var pageDirRe = regexp.MustCompile(`^pages/[a-z0-9](?:[a-z0-9]|-[a-z0-9]){0,31}$
 // the CDN import map and the runtime SDK, without modifying stored artefact source code.
 // All paths are relative to the artefact's own origin.
 func InjectRuntimeScript(html []byte, in RuntimeInjection) []byte {
-	tokenBase := "/t/" + in.AssetToken
+	safeToken := stdhtml.EscapeString(in.AssetToken)
+	tokenBase := "/t/" + safeToken
 	assetBase := tokenBase
 	if pageDirRe.MatchString(in.PageDir) {
-		assetBase += "/" + in.PageDir
+		assetBase += "/" + stdhtml.EscapeString(in.PageDir)
 	}
 	rewritten := rootRelAttrRe.ReplaceAllFunc(html, func(match []byte) []byte {
 		sub := rootRelAttrRe.FindSubmatch(match)
