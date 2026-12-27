@@ -9,6 +9,7 @@ watches:
   - "scripts/**"
   - ".github/workflows/**"
   - ".github/PULL_REQUEST_TEMPLATE.md"
+  - ".githooks/**"
   - ".golangci.yml"
   - ".go-arch-lint.yml"
   - ".gitleaks.toml"
@@ -23,7 +24,7 @@ ignore:
   - "**/node_modules/**"
   - "**/dist/**"
 hash_mode: raw
-code_hash: sha256:b72ef087bc87b26651aaae4f1be7373b368fff38fe6c04b40123e21a0404b9f8
+code_hash: sha256:68b4e320b78db4a193cc131dbbb44f743df8b2452912e40a35695dbdb3265f72
 ---
 # Build, CI and deployment workflows
 
@@ -39,6 +40,7 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 - Config sample: `configs/config.example.yaml` (env vars use `CAPSILO_*`)
 - Release scripts: `scripts/push-images-on-tag.sh`, `scripts/run-playwright-docker.sh`
 - CI workflows: `.github/workflows/ci-and-release.yml`, `.github/workflows/codeql.yml`, `.github/workflows/auto-tag.yml`, `.github/workflows/dependabot-auto-merge.yml`
+- Local docs freshness hook: `.githooks/pre-push` (enable with `git config core.hooksPath .githooks`)
 - Architecture lint config: `.go-arch-lint.yml`; linter config: `.golangci.yml`; secret scan config: `.gitleaks.toml`
 
 ## Common commands
@@ -50,6 +52,7 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 
 ## CI and runtime wiring
 - `ci-and-release.yml`: `verify` (bolis documentation freshness check, SPA build, Playwright typecheck, vet/unit, golangci-lint, go-arch-lint), `vulncheck` (govulncheck, npm audit, Trivy image scan), `templates-preview`, PostgreSQL integration/e2e-api, and Playwright E2E (manual dispatch, including immutable security invariants), then image publishing on tags. The bolis step downloads pinned v0.1.2 with a SHA-256 check and fails the PR on stale `docs/project/` sheets.
+- `.githooks/pre-push` runs the same `bolis check --format md` before every push, bootstrapping the pinned v0.1.2 binary into `$XDG_CACHE_HOME/capsilo` with the same SHA-256 check when `bolis` is not on `PATH`; enable it once per clone with `git config core.hooksPath .githooks`.
 - Compose topology: `postgres` → `migrate` (provisions `capsilo_renderer`) → `backend` (`/api`, `/auth`, `/oauth`, `/mcp`, admin) and `frontend` (SPA, `/_r/*`, artefact hosts, CDN) plus `gateway` (Nginx) and optional Dex OIDC profile.
 - Production/k3s keeps the same pod split and requires two domains (`app_host` and a separate registrable `artefact_host`), wildcard DNS/TLS for artefacts, and `CAPSILO_SECURITY__MASTER_KEY` kept outside the database backup.
 - `CAPSILO_POSTGRES__FRONTEND_DSN` is mandatory for `serve-frontend`; migrations must run before rolling pods on upgrade (`docs/operations.md`).

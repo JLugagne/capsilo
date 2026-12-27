@@ -13,7 +13,7 @@ ignore:
   - ".agents/**"
   - ".claude/**"
 hash_mode: paths
-code_hash: sha256:d704ea5d9b1e7ced792d531bac78c1feef2bddd13cbf680070260b2bd83b2104
+code_hash: sha256:17b5dab7c74ca99e6ea15349862e4c346428f3b03753af134b906882b16a8dbe
 ---
 # Project index
 
@@ -36,17 +36,14 @@ Capsilo is a self-hosted platform for interactive web artefacts, served as a sin
 | Go hexagonal/DDD conventions, templates, testing strategy | `docs/project/go-ddd/SKILL.md`, `docs/project/go-ddd/references/testing.md` |
 | Maintaining and stamping these topology sheets with bolis | `docs/project/bolis/SKILL.md` |
 
-## Main entrypoints
+## Using this folder (no bolis skill required)
 
-- CLI: `main.go` → `cmd/capsilo/root.go` (`serve`, `serve-backend`, `serve-frontend`, `migrate`, `rotate-master-key`)
-- Composition roots: `internal/identity/init.go`, `internal/docdb/init.go`, `internal/artefacts/init.go`, `internal/renderer/init.go`, `internal/mcp/init.go`, `internal/admin/init.go`
-- Embedded SPA: `web/embed.go`, routes `web/src/App.tsx`; config `internal/pkg/config/config.go`, sample `configs/config.example.yaml`; boundaries `.go-arch-lint.yml`
+1. Read this index, then only the 1–2 sheets matching your task; they list key files, public contracts, wiring and gotchas.
+2. Check normative rules in `docs/project/guardrails.md`, architecture in `docs/architecture-security.md`, Go conventions in `docs/project/go-ddd/SKILL.md`.
+3. After changing topology, public contracts or cited paths, run `bolis check --format md` (pre-push hook does it too). Review stale sheets with `bolis diff docs/project/<sheet>.md`, update them, then `bolis stamp docs/project/<sheet>.md`. No bolis binary? The hook bootstraps pinned v0.1.2 automatically; or install/setup from `docs/project/workflows.md`.
 
-## Commands
+## Entrypoints and commands
 
-- `make build-web` — build `web/dist` (required after `web/` changes)
-- `make test-short` / `make test` — race unit tests / full tests with PostgreSQL testcontainers
-- `make lint` — `go vet`, `golangci-lint`, `go-arch-lint`
-- `npm --prefix tests/e2e-playwright test` — Playwright E2E (security invariants are immutable)
-- `bash scripts/run-playwright-docker.sh` — E2E in official Playwright Docker image
-- `bolis check --format md` — keep these topology docs fresh after structural changes
+- CLI: `main.go` → `cmd/capsilo/root.go` (`serve`, `serve-backend`, `serve-frontend`, `migrate`, `rotate-master-key`); composition roots `internal/*/init.go`; SPA `web/embed.go`; config `internal/pkg/config/config.go`, `configs/config.example.yaml`
+- `make build-web` (after `web/` changes), `make test-short` / `make test`, `make lint`
+- E2E: `npm --prefix tests/e2e-playwright test` or `bash scripts/run-playwright-docker.sh`

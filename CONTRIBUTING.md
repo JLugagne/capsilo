@@ -58,6 +58,14 @@ Non-negotiable rule:
 
 ### Running Locally
 
+Enable the local pre-push documentation freshness hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hook runs `bolis check --format md` and blocks pushes when `docs/project/` is stale; see `docs/project/INDEX.md` for how to update and stamp the sheets.
+
 Start the local Compose stack (app on `http://app.localhost:8080`, artefacts on `http://<uuid>.usercontent.localhost:8080`, MCP on `http://localhost:8080/mcp`):
 
 ```bash

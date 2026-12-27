@@ -1,0 +1,73 @@
+#!/bin/sh
+# Pre-push gate: block pushes when docs/project is stale relative to watched code.
+set -eu
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+find_bolis() {
+  if [ -n "${BOLIS_BIN:-}" ] && [ -x "$BOLIS_BIN" ]; then
+    printf '%s\n' "$BOLIS_BIN"
+    return 0
+  fi
+  if command -v bolis >/dev/null 2>&1; then
+    command -v bolis
+    return 0
+  fi
+  if [ -x "${HOME:-}/.local/bin/bolis" ]; then
+    printf '%s\n' "$HOME/.local/bin/bolis"
+    return 0
+  fi
+  return 1
+}
+
+install_bolis() {
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64) arch="x86_64"; sha="1eea77e515403502a7295d5c1a9a4a2e71d0faa064980c53b059e3a23b407f20" ;;
+    Linux-aarch64|Linux-arm64) arch="aarch64"; sha="d7168330344f4a7544066c966e954dda774b5983bacb69a43434976dd9890663" ;;
+    *)
+      echo "bolis is not installed and no prebuilt binary is available for $(uname -s)/$(uname -m)." >&2
+      echo "Install bolis v0.1.2, or bypass once with: git push --no-verify" >&2
+      return 1
+      ;;
+  esac
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/capsilo/bolis-v0.1.2"
+  bin="$cache/bolis"
+  if [ -x "$bin" ]; then
+    printf '%s\n' "$bin"
+    return 0
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "bolis is not installed and curl is required to bootstrap it." >&2
+    return 1
+  fi
+  mkdir -p "$cache"
+  tmp="$(mktemp -d "$cache/tmp.XXXXXX")"
+  trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+  echo "Downloading pinned bolis v0.1.2 ($arch)..." >&2
+  curl -fsSL "https://github.com/JLugagne/bolis/releases/download/v0.1.2/bolis-${arch}-unknown-linux-gnu.tar.gz" -o "$tmp/bolis.tar.gz"
+  echo "$sha  $tmp/bolis.tar.gz" | sha256sum -c - >/dev/null
+  tar -xzf "$tmp/bolis.tar.gz" -C "$tmp"
+  chmod +x "$tmp/bolis"
+  mv "$tmp/bolis" "$bin"
+  rm -rf "$tmp"
+  trap - EXIT HUP INT TERM
+  printf '%s\n' "$bin"
+}
+
+if ! bolis_bin="$(find_bolis)"; then
+  if ! bolis_bin="$(install_bolis)"; then
+    exit 1
+  fi
+fi
+
+if ! "$bolis_bin" check --format md; then
+  cat >&2 <<'EOF'
+
+Documentation is stale: update docs/project before pushing.
+  bolis diff docs/project/<sheet>.md   # inspect watched changes
+  bolis stamp docs/project/<sheet>.md  # after updating the sheet
+Bypass once with: git push --no-verify
+EOF
+  exit 1
+fi
