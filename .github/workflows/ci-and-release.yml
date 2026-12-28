@@ -23,12 +23,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Documentation freshness (bolis)
+        env:
+          BOLIS_VERSION: "0.1.2"
+          BOLIS_INSTALL_DIR: /usr/local/bin
         run: |
-          curl -fsSL https://github.com/JLugagne/bolis/releases/download/v0.1.2/bolis-x86_64-unknown-linux-gnu.tar.gz -o /tmp/bolis.tar.gz
-          echo "1eea77e515403502a7295d5c1a9a4a2e71d0faa064980c53b059e3a23b407f20  /tmp/bolis.tar.gz" | sha256sum -c -
-          mkdir -p /tmp/bolis-bin
-          tar -xzf /tmp/bolis.tar.gz -C /tmp/bolis-bin
-          /tmp/bolis-bin/bolis check --format md
+          curl -fsSL https://raw.githubusercontent.com/JLugagne/bolis/v0.1.2/scripts/install.sh | sh
+          bolis check --format md
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:

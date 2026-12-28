@@ -21,13 +21,39 @@ find_bolis() {
   return 1
 }
 
+install_bolis() {
+  if [ "$(uname -s)" != "Linux" ]; then
+    return 1
+  fi
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/capsilo/bolis-v0.1.2"
+  bin="$cache/bolis"
+  if [ -x "$bin" ]; then
+    printf '%s\n' "$bin"
+    return 0
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    return 1
+  fi
+  mkdir -p "$cache"
+  echo "Installing pinned bolis v0.1.2 release package..." >&2
+  if ! BOLIS_VERSION=0.1.2 BOLIS_INSTALL_DIR="$cache" \
+    sh -c 'curl -fsSL https://raw.githubusercontent.com/JLugagne/bolis/v0.1.2/scripts/install.sh | sh' >&2; then
+    return 1
+  fi
+  [ -x "$bin" ] || return 1
+  printf '%s\n' "$bin"
+}
+
 if ! bolis_bin="$(find_bolis)"; then
-  cat >&2 <<'EOF'
+  if ! bolis_bin="$(install_bolis)"; then
+    cat >&2 <<'EOF'
 bolis is required to check docs/project freshness before pushing.
-Install it from https://github.com/JLugagne/bolis (pinned v0.1.2 is used in CI),
+Install the pinned v0.1.2 release package from https://github.com/JLugagne/bolis
+(https://raw.githubusercontent.com/JLugagne/bolis/v0.1.2/scripts/install.sh),
 or set BOLIS_BIN to its path. Bypass once with: git push --no-verify
 EOF
-  exit 1
+    exit 1
+  fi
 fi
 
 if ! "$bolis_bin" check --format md; then

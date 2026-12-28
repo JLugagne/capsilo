@@ -64,7 +64,7 @@ Enable the local pre-push documentation freshness hook once per clone:
 git config core.hooksPath .githooks
 ```
 
-The hook runs `bolis check --format md` and blocks pushes when `docs/project/` is stale; install bolis from https://github.com/JLugagne/bolis first (pinned v0.1.2 is used in CI). See `docs/project/INDEX.md` for how to update and stamp the sheets.
+The hook runs `bolis check --format md` and blocks pushes when `docs/project/` is stale; when bolis is not installed it installs the pinned v0.1.2 release package from https://github.com/JLugagne/bolis (the same package CI uses). See `docs/project/INDEX.md` for how to update and stamp the sheets.
 
 Start the local Compose stack (app on `http://app.localhost:8080`, artefacts on `http://<uuid>.usercontent.localhost:8080`, MCP on `http://localhost:8080/mcp`):
 

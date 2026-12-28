@@ -24,7 +24,7 @@ ignore:
   - "**/node_modules/**"
   - "**/dist/**"
 hash_mode: raw
-code_hash: sha256:e67b8fb248e31edb8f97393ee1b291a6c82d7e8c8c069454e9414193ee82c317
+code_hash: sha256:056e24db08135244406b0d6b8c4250c3701876a8d54a39399347805ed000c3ce
 ---
 # Build, CI and deployment workflows
 
@@ -51,8 +51,8 @@ Documents the developer and deployment surfaces: Make targets, Docker image, Com
 - Local release: `make release-images TAG=vX.Y.Z [ARGS="--dry-run --latest"]`
 
 ## CI and runtime wiring
-- `ci-and-release.yml`: `verify` (bolis documentation freshness check, SPA build, Playwright typecheck, vet/unit, golangci-lint, go-arch-lint), `vulncheck` (govulncheck, npm audit, Trivy image scan), `templates-preview`, PostgreSQL integration/e2e-api, and Playwright E2E (manual dispatch, including immutable security invariants), then image publishing on tags. The bolis step downloads pinned v0.1.2 with a SHA-256 check and fails the PR on stale `docs/project/` sheets.
-- `.githooks/pre-push` runs the same `bolis check --format md` before every push; it requires `bolis` on `PATH` (or `BOLIS_BIN`) and points to https://github.com/JLugagne/bolis with an install hint when missing. Enable it once per clone with `git config core.hooksPath .githooks`.
+- `ci-and-release.yml`: `verify` (bolis documentation freshness check, SPA build, Playwright typecheck, vet/unit, golangci-lint, go-arch-lint), `vulncheck` (govulncheck, npm audit, Trivy image scan), `templates-preview`, PostgreSQL integration/e2e-api, and Playwright E2E (manual dispatch, including immutable security invariants), then image publishing on tags. The bolis step installs the pinned v0.1.2 GitHub release package with the project's installer script, which verifies it against the release `SHA256SUMS`, and fails the PR on stale `docs/project/` sheets.
+- `.githooks/pre-push` runs the same `bolis check --format md` before every push; it uses `bolis` on `PATH` (or `BOLIS_BIN`) and otherwise installs the pinned v0.1.2 release package into `$XDG_CACHE_HOME/capsilo` with the same installer. Enable it once per clone with `git config core.hooksPath .githooks`.
 - Compose topology: `postgres` → `migrate` (provisions `capsilo_renderer`) → `backend` (`/api`, `/auth`, `/oauth`, `/mcp`, admin) and `frontend` (SPA, `/_r/*`, artefact hosts, CDN) plus `gateway` (Nginx) and optional Dex OIDC profile.
 - Production/k3s keeps the same pod split and requires two domains (`app_host` and a separate registrable `artefact_host`), wildcard DNS/TLS for artefacts, and `CAPSILO_SECURITY__MASTER_KEY` kept outside the database backup.
 - `CAPSILO_POSTGRES__FRONTEND_DSN` is mandatory for `serve-frontend`; migrations must run before rolling pods on upgrade (`docs/operations.md`).

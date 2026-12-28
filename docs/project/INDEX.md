@@ -17,6 +17,8 @@ ignore:
   - "*.local.yaml"
   - ".env"
   - "opencode.json"
+  - "sbxenv.yaml"
+  - ".sbx-gh-auth.json"
   - "bin/**"
 hash_mode: paths
 code_hash: sha256:e26c328b990e248e4da4050537e41b478da58ec6f4c40da35e6912d324bcf661
@@ -46,7 +48,7 @@ Capsilo is a self-hosted platform for interactive web artefacts, served as a sin
 
 1. Read this index, then only the 1–2 sheets matching your task; they list key files, public contracts, wiring and gotchas.
 2. Check normative rules in `docs/project/guardrails.md`, architecture in `docs/architecture-security.md`, Go conventions in `docs/project/go-ddd/SKILL.md`.
-3. After changing topology, public contracts or cited paths, run `bolis check --format md` (pre-push hook does it too). Review stale sheets with `bolis diff docs/project/<sheet>.md`, update them, then `bolis stamp docs/project/<sheet>.md`. No bolis binary? Install it from https://github.com/JLugagne/bolis (pinned v0.1.2 is used in CI); the hook will stop and point there if it is missing.
+3. After changing topology, public contracts or cited paths, run `bolis check --format md` (pre-push hook does it too). Review stale sheets with `bolis diff docs/project/<sheet>.md`, update them, then `bolis stamp docs/project/<sheet>.md`. No bolis binary? The hook installs the pinned v0.1.2 release package from https://github.com/JLugagne/bolis automatically (the same package CI uses), or set `BOLIS_BIN` to an existing binary.
 
 ## Entrypoints and commands
 
