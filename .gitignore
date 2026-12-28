@@ -15,3 +15,6 @@ opencode.json
 tests/templates-preview/node_modules/
 tests/templates-preview/playwright-report/
 tests/templates-preview/test-results/
+
+.sbx-gh-auth.json
+sbxenv.yaml
